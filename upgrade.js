@@ -51,7 +51,7 @@
   const W=1556,H=577,R=170;
   // figure bounds in artwork pixels: [x0,y0,x1,y1]
   const figs=[[145,60,350,332],[432,66,602,302],[688,0,1058,342],[1168,182,1278,318]].map(([x0,y0,x1,y1])=>{
-    const im=document.createElement('img');im.className='wordmark-fig';im.src='assets/wordmark-light.png';im.alt='';im.setAttribute('aria-hidden','true');
+    const im=document.createElement('img');im.className='wordmark-fig';im.src='assets/wordmark-light.png?v=8';im.alt='';im.setAttribute('aria-hidden','true');
     im.style.clipPath=`inset(${100*y0/H}% ${100*(W-x1)/W}% ${100*(H-y1)/H}% ${100*x0/W}%)`;
     wm.appendChild(im);
     return {im,x0,y0,x1,y1,v:0,t:0};
