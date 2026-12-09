@@ -28,3 +28,19 @@
     form.addEventListener('submit',()=>{s.textContent='Thanks! Opening our WhatsApp channel…';});
   }
 })();
+// image loading placeholders: shimmer until loaded, then fade in; lazy-load below the fold
+(()=>{
+  const prep=img=>{
+    if(img.dataset.upg)return;img.dataset.upg='1';
+    if(img.closest('.hero,.ref-header,.brand'))return;
+    if(!img.hasAttribute('loading')&&img.getBoundingClientRect().top>innerHeight)img.loading='lazy';
+    if(img.complete&&img.naturalWidth)return;
+    img.classList.add('img-load');
+    const done=()=>{img.classList.remove('img-load');img.classList.add('img-ready');};
+    img.addEventListener('load',done,{once:true});
+    img.addEventListener('error',()=>img.classList.remove('img-load'),{once:true});
+  };
+  const scan=root=>(root.matches&&root.matches('img')?[root]:[...root.querySelectorAll?root.querySelectorAll('img'):[]]).forEach(prep);
+  scan(document);
+  new MutationObserver(ms=>ms.forEach(m=>m.addedNodes.forEach(n=>n.nodeType===1&&scan(n)))).observe(document.body,{childList:true,subtree:true});
+})();

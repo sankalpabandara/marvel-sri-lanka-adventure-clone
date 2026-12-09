@@ -41,3 +41,9 @@
 @media(max-width:730px){.to-top{bottom:84px;right:12px;width:42px;height:42px}}
 @media(prefers-reduced-motion:reduce){.rv,.rv-stagger>*{opacity:1!important;transform:none!important;transition:none!important}.scroll-progress{display:none}}
 section[id],[id].upg{scroll-margin-top:84px}
+/* image loading placeholders */
+img.img-load{opacity:0;background:linear-gradient(100deg,#0f1726 30%,#1a2538 50%,#0f1726 70%) 0 0/200% 100%;animation:img-shimmer 1.3s linear infinite}
+img.img-ready{opacity:1;transition:opacity .45s ease}
+.shot,.product>img,.org>div,.destination-card{background:#0f1726}
+@keyframes img-shimmer{to{background-position:-200% 0}}
+@media(prefers-reduced-motion:reduce){img.img-load{animation:none}img.img-ready{transition:none}}
