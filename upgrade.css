@@ -361,3 +361,16 @@ h2.hx::after{width:64px;transition:transform .9s cubic-bezier(.2,.8,.2,1) .45s,w
  .nav-tools .signin.ripple{color:#06121c}
 }
 @media(prefers-reduced-motion:reduce){.ref-header::after,.ref-header .brand img,.nav-tools>*{animation:none!important}}
+/* mobile cards: compositor-only motion (opacity/transform), no layout shift */
+@media(max-width:650px) and (prefers-reduced-motion:no-preference){
+ .mc{opacity:0;transform:translate3d(0,22px,0) scale(.98);transition:opacity .55s ease,transform .6s cubic-bezier(.2,.8,.2,1);transition-delay:calc(var(--mi,0)*70ms)}
+ .mc.mc-in{opacity:1;transform:none}
+ .mc.mc-done{transition:transform .18s ease,box-shadow .25s,border-color .25s;transition-delay:0s}
+ .mc.mc-done:active{transform:scale(.97)}
+ .mc.mc-done:active img{transform:scale(1.05)}
+ .mc img{transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+ .why li>span,.steps li::before{transition:transform .4s cubic-bezier(.3,1.5,.5,1)}
+ .why li.mc-in>span{animation:mcPop .7s cubic-bezier(.3,1.5,.5,1) .15s both}
+ @keyframes mcPop{from{transform:scale(.4) rotate(-20deg);opacity:0}to{transform:none;opacity:1}}
+ .steps li.mc-in::before{animation:mcPop .7s cubic-bezier(.3,1.5,.5,1) .15s both}
+}

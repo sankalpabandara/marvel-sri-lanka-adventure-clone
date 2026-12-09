@@ -254,3 +254,19 @@ b.addEventListener('pointermove',e=>{const r=b.getBoundingClientRect();b.style.s
   if(cart)cart.addEventListener('touchstart',()=>flash(cart,'tapfill',900),{passive:true});
   if(si)si.addEventListener('touchstart',e=>{const b=si.getBoundingClientRect(),t=e.touches[0];si.style.setProperty('--mx',(t.clientX-b.left)+'px');flash(si,'ripple',700)},{passive:true});
 })();
+// mobile cards: one-shot reveal (IntersectionObserver, unobserves after use)
+(()=>{
+  if(!matchMedia('(max-width:650px)').matches||matchMedia('(prefers-reduced-motion:reduce)').matches||!('IntersectionObserver' in window))return;
+  const sel='.steps li,.why li,.product,#grid .tile,.orgs>*,.trip-features span';
+  const io=new IntersectionObserver((en)=>{en.forEach(e=>{if(!e.isIntersecting)return;const el=e.target;io.unobserve(el);
+    requestAnimationFrame(()=>{el.classList.add('mc-in');setTimeout(()=>el.classList.add('mc-done'),900)})})},{threshold:.15,rootMargin:'0px 0px -5% 0px'});
+  const seen=new WeakSet();
+  const scan=()=>{document.querySelectorAll(sel).forEach(el=>{if(seen.has(el)||el.classList.contains('rv'))return;seen.add(el);
+    // never hide anything already on screen at load (protects LCP / avoids flash)
+    const r=el.getBoundingClientRect();if(r.top<innerHeight&&r.bottom>0)return;
+    const sib=[...el.parentElement.children].indexOf(el);el.style.setProperty('--mi',Math.min(sib,5));
+    el.classList.add('mc');io.observe(el)})};
+  const start=()=>{scan();new MutationObserver(()=>scan()).observe(document.getElementById('grid')||document.body,{childList:true})};
+  const idle=()=>('requestIdleCallback' in window)?requestIdleCallback(start,{timeout:4000}):setTimeout(start,2500);
+  if(document.readyState==='complete')idle();else addEventListener('load',()=>setTimeout(idle,800),{once:true});
+})();
