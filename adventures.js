@@ -1,13 +1,13 @@
 const site = "https://new.themarvelsrilanka.com/activities/";
 const adventures = [
   {name:"Waterfall Abseiling", place:"Bambarakanda Falls", slug:"abseiling", img:"abseil", icon:"rope", pos:"50% 40%"},
-  {name:"Rope Jumping", place:"Lakshapana Falls", slug:"rope-jumping", img:"jump", icon:"jump", pos:"50% 46%"},
+  {name:"Rope Jumping", place:"Lakshapana Falls", slug:"rope-jumping", img:"jump", icon:"jump", pos:"50% 68%"},
   {name:"Jet Ski Tours", place:"Bolgoda", slug:"jet-ski", img:"jet", icon:"jetski", pos:"50% 54%"},
   {name:"White Water Rafting", place:"Kitulgala", slug:"rafting", img:"raft", icon:"waves", pos:"55% 50%"},
   {name:"Kayaking", place:"Rathgama", slug:"kayaking", img:"kayak", icon:"paddle", pos:"46% 52%"},
   {name:"Hiking & Camping", place:"Knuckles Range", slug:"hiking-camping", img:"hike", icon:"mountain", pos:"50% 48%"},
   {name:'Ella Rock Sunrise Hike',place:'Ella',slug:'ella-rock-adventure',img:'hiking',icon:'mountain',pos:'50% 42%'},
-  {name:'Zip Lining',place:'Dolukanda',slug:'zipLining',img:'zipline-card',icon:'rope',pos:'50% 50%'}
+  {name:'Zip Lining',place:'Dolukanda',slug:'zipLining',img:'zipline-card',icon:'rope',pos:'50% 62%'}
 ];
 const groups = [
   {name:'Extreme adventures', cards:adventures.slice(0,3)},
