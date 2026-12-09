@@ -107,3 +107,19 @@
 // hero primary button: pointer-following glow
 (()=>{const b=document.querySelector('.hero-actions .cta');if(!b)return;
 b.addEventListener('pointermove',e=>{const r=b.getBoundingClientRect();b.style.setProperty('--mx',(e.clientX-r.left)+'px');b.style.setProperty('--my',(e.clientY-r.top)+'px')})})();
+// section headings: word-by-word rise, underline draw
+(()=>{
+  const hs=[...document.querySelectorAll('main h2,section h2')].filter(h=>!h.closest('header,footer,nav')&&h.textContent.trim());
+  const io=new IntersectionObserver((en)=>en.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.6,rootMargin:'0px 0px -8% 0px'});
+  hs.forEach(h=>{
+    if([...h.childNodes].some(n=>n.nodeType===1))return; // plain-text headings only
+    const txt=h.textContent.trim();h.setAttribute('aria-label',txt);
+    h.textContent='';let i=0;
+    txt.split(/\s+/).forEach((w,k,a)=>{
+      const o=document.createElement('span');o.className='w';o.setAttribute('aria-hidden','true');
+      const s=document.createElement('span');s.textContent=w;s.style.setProperty('--i',i++);o.appendChild(s);h.appendChild(o);
+      if(k<a.length-1)h.appendChild(document.createTextNode(' '));
+    });
+    h.classList.add('hx');io.observe(h);
+  });
+})();

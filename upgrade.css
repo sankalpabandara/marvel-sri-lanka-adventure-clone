@@ -159,3 +159,16 @@ img.img-ready{opacity:1;transition:opacity .45s ease}
 @keyframes playPulse{50%{transform:scale(1.2)}}
 @keyframes playHover{to{transform:scale(1.35) translateX(2px)}}
 @media(prefers-reduced-motion:reduce){.hero-actions>*,.hero-actions .cta,.hero-actions .watch-link i,.hero-actions .watch-link svg{animation:none!important}}
+/* animated section headings */
+h2.hx{position:relative;display:block;padding-bottom:12px}
+h2.hx .w{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.08em}
+h2.hx .w>span{display:inline-block;transform:translateY(110%) rotate(4deg);opacity:0;transition:transform .8s cubic-bezier(.2,.8,.2,1),opacity .6s;transition-delay:calc(var(--i)*70ms)}
+h2.hx.in .w>span{transform:none;opacity:1}
+h2.hx::after{content:"";position:absolute;left:0;bottom:0;height:3px;width:64px;border-radius:3px;background:linear-gradient(90deg,#22c8e6,#f5b942);transform:scaleX(0);transform-origin:left;transition:transform .9s cubic-bezier(.2,.8,.2,1) .45s}
+h2.hx.in::after{transform:scaleX(1)}
+h2.hx.in .w>span{animation:hxShine 1.6s ease .9s 1 both}
+@keyframes hxShine{0%,100%{text-shadow:none}40%{text-shadow:0 0 18px #22c8e6aa}}
+h2.hx:hover::after{width:120px;transition:width .4s,transform .9s}
+h2.hx::after{width:64px;transition:transform .9s cubic-bezier(.2,.8,.2,1) .45s,width .4s}
+.section-title h2.hx::after,.ref-title h2.hx::after{bottom:-2px}
+@media(prefers-reduced-motion:reduce){h2.hx .w>span{transform:none!important;opacity:1!important;transition:none;animation:none!important}h2.hx::after{transform:none!important;transition:none}}
