@@ -172,3 +172,20 @@ h2.hx:hover::after{width:120px;transition:width .4s,transform .9s}
 h2.hx::after{width:64px;transition:transform .9s cubic-bezier(.2,.8,.2,1) .45s,width .4s}
 .section-title h2.hx::after,.ref-title h2.hx::after{bottom:-2px}
 @media(prefers-reduced-motion:reduce){h2.hx .w>span{transform:none!important;opacity:1!important;transition:none;animation:none!important}h2.hx::after{transform:none!important;transition:none}}
+/* interactive cards: 3D tilt, cursor glow, accent edge */
+.fx-card{position:relative;transform-style:preserve-3d;will-change:transform;transition:transform .5s cubic-bezier(.2,.8,.2,1),box-shadow .35s,border-color .35s}
+.fx-card.tilting{transition:transform .12s ease-out,box-shadow .35s,border-color .35s}
+.fx-card:hover{box-shadow:0 22px 40px -22px #000,0 0 0 1px #22c8e655;border-color:#22c8e6aa}
+.fx-glow{position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:3;opacity:0;transition:opacity .3s;
+  background:radial-gradient(260px circle at var(--mx,50%) var(--my,50%),#22c8e629,transparent 65%)}
+.fx-card:hover>.fx-glow{opacity:1}
+.fx-card::before{pointer-events:none}
+.why li>span,.steps li::before{transition:transform .5s cubic-bezier(.2,.8,.2,1),background .3s,box-shadow .3s}
+.why li:hover>span{transform:translateY(-4px) rotate(-8deg) scale(1.12);box-shadow:0 0 22px #22c8e655}
+.steps li:hover::before{transform:scale(1.18) rotate(-6deg);box-shadow:0 0 22px #22c8e655}
+.product img,.tile .shot img,.panel .shot img{transition:transform .7s cubic-bezier(.2,.8,.2,1)}
+.product:hover img{transform:scale(1.07)}
+.tile:hover .shot img{transform:scale(1.08)}
+.product .product-options{transition:transform .3s,color .3s}
+.product:hover .product-options{transform:translateX(4px);color:#22c8e6}
+@media(prefers-reduced-motion:reduce){.fx-card{transform:none!important;transition:none}}

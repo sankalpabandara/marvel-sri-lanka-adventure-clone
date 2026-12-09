@@ -123,3 +123,22 @@ b.addEventListener('pointermove',e=>{const r=b.getBoundingClientRect();b.style.s
     h.classList.add('hx');io.observe(h);
   });
 })();
+// cards: tilt + cursor glow
+(()=>{
+  if(!matchMedia('(hover:hover) and (pointer:fine)').matches||matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+  const sel='.steps li,.why li,.product,.review,#grid .tile,#grid .panel,.upg .cert,.partner-card';
+  const init=el=>{
+    if(el.dataset.fx)return;el.dataset.fx='1';el.classList.add('fx-card');
+    if(getComputedStyle(el).position==='static')el.style.position='relative';
+    const g=document.createElement('span');g.className='fx-glow';g.setAttribute('aria-hidden','true');el.appendChild(g);
+    let raf=0,ev=null;
+    const apply=()=>{raf=0;const b=el.getBoundingClientRect(),x=(ev.clientX-b.left)/b.width,y=(ev.clientY-b.top)/b.height;
+      el.style.setProperty('--mx',(x*100)+'%');el.style.setProperty('--my',(y*100)+'%');
+      el.style.transform=`perspective(900px) rotateX(${((.5-y)*7).toFixed(2)}deg) rotateY(${((x-.5)*9).toFixed(2)}deg) translateY(-4px)`};
+    el.addEventListener('pointerenter',()=>el.classList.add('tilting'));
+    el.addEventListener('pointermove',e=>{ev=e;if(!raf)raf=requestAnimationFrame(apply)});
+    el.addEventListener('pointerleave',()=>{el.classList.remove('tilting');el.style.transform=''});
+  };
+  const scan=()=>document.querySelectorAll(sel).forEach(init);
+  scan();new MutationObserver(scan).observe(document.body,{childList:true,subtree:true});
+})();
