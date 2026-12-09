@@ -159,3 +159,8 @@ b.addEventListener('pointermove',e=>{const r=b.getBoundingClientRect();b.style.s
   ga.querySelector('.ga-x').addEventListener('click',()=>{gone=true;clearTimeout(t1);clearTimeout(t2);ga.classList.remove('show');sessionStorage.setItem('gaDismissed','1')});
   t1=setTimeout(show,5000);
 })();
+// footer: staggered reveal when it scrolls into view
+(()=>{const f=document.querySelector('.ref-footer');if(!f)return;
+  f.classList.add('ft-ready');
+  new IntersectionObserver((en,ob)=>{if(en[0].isIntersecting){f.classList.add('ft-in');ob.disconnect()}},{threshold:.15}).observe(f);
+})();
