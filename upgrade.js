@@ -104,3 +104,6 @@
   },{passive:true});
   cart.addEventListener('click',()=>{cart.classList.remove('bump');void cart.offsetWidth;cart.classList.add('bump')});
 })();
+// hero primary button: pointer-following glow
+(()=>{const b=document.querySelector('.hero-actions .cta');if(!b)return;
+b.addEventListener('pointermove',e=>{const r=b.getBoundingClientRect();b.style.setProperty('--mx',(e.clientX-r.left)+'px');b.style.setProperty('--my',(e.clientY-r.top)+'px')})})();
