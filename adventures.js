@@ -7,7 +7,7 @@ const adventures = [
   {name:"Kayaking", place:"Rathgama", slug:"kayaking", img:"kayak", icon:"paddle", pos:"46% 52%"},
   {name:"Hiking & Camping", place:"Knuckles Range", slug:"hiking-camping", img:"hike", icon:"mountain", pos:"50% 48%"},
   {name:'Ella Rock Sunrise Hike',place:'Ella',slug:'ella-rock-adventure',img:'hiking',icon:'mountain',pos:'50% 42%'},
-  {name:'Zip Lining',place:'Dolukanda',slug:'zipLining',img:'zipline-card',icon:'rope',pos:'50% 62%'}
+  {name:'Ella Falls Abseiling',place:'Bomburu Ella',slug:'abseiling',img:'zipline-card',icon:'rope',pos:'50% 62%'}
 ];
 const groups = [
   {name:'Extreme adventures', cards:adventures.slice(0,3)},
@@ -53,10 +53,9 @@ groups.forEach((g,i)=>{
 });
 const activityTypes = new Map([
   ['All', adventures],
-  ['Abseiling', [adventures[0]]], ['Rope jumping', [adventures[1]]],
+  ['Abseiling', [adventures[0],adventures[7]]], ['Rope jumping', [adventures[1]]],
   ['Jet ski tours', [adventures[2]]], ['Rafting', [adventures[3]]],
-  ['Kayaking', [adventures[4]]], ['Hiking', [adventures[5],adventures[6]]],
-  ['Zip lining', [adventures[7]]]
+  ['Kayaking', [adventures[4]]], ['Hiking', [adventures[5],adventures[6]]]
 ]);
 const filters = document.querySelector('#terrain');
 const previousAdventure = document.querySelector('#adventure-prev');
