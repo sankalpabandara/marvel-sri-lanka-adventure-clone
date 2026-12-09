@@ -78,3 +78,30 @@ img.img-ready{opacity:1;transition:opacity .45s ease}
 @keyframes stLog{0%,100%{transform:translateY(0) rotate(0)}40%{transform:translateY(-5px) rotate(2deg)}70%{transform:translateY(1px) rotate(-1.5deg)}}
 @keyframes stGate{0%,100%{transform:rotate(0)}20%{transform:rotate(-12deg)}45%{transform:rotate(9deg)}70%{transform:rotate(-4deg)}}
 @media(prefers-reduced-motion:reduce){.stats>div,.stats>div>img{animation:none!important;opacity:1!important;transform:none!important}}
+/* animated navigation */
+.ref-header{animation:navIn .7s cubic-bezier(.2,.8,.2,1) both}
+@keyframes navIn{from{opacity:0;transform:translateY(-14px)}to{opacity:1;transform:none}}
+#nav>a,#nav .nav-dropdown>summary{position:relative;transition:color .25s,transform .25s}
+#nav>a::after,#nav .nav-dropdown>summary::after{content:"";position:absolute;left:0;right:0;bottom:-6px;height:2px;border-radius:2px;background:linear-gradient(90deg,#22c8e6,#f5b942);transform:scaleX(0);transform-origin:right;transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+#nav>a:hover,#nav .nav-dropdown>summary:hover,#nav .nav-dropdown[open]>summary{color:#fff;transform:translateY(-2px)}
+#nav>a:hover::after,#nav .nav-dropdown>summary:hover::after,#nav .nav-dropdown[open]>summary::after{transform:scaleX(1);transform-origin:left}
+#nav .nav-dropdown[open]>div,#nav .nav-dropdown[open]>.dropdown-menu{animation:ddIn .25s ease both}
+@keyframes ddIn{from{opacity:0;transform:translateY(-8px) scale(.98)}to{opacity:1;transform:none}}
+.nav-dropdown>summary{transition:color .25s}
+.cart-link{transition:transform .3s,color .3s,filter .3s}
+.cart-link svg{transition:transform .35s}
+.cart-link:hover{color:#22c8e6;filter:drop-shadow(0 0 8px #22c8e699)}
+.cart-link:hover svg{animation:cartRoll .7s ease-in-out}
+.cart-link svg circle{transform-box:fill-box;transform-origin:center}
+.cart-link:hover svg circle{animation:wheel .7s linear}
+@keyframes cartRoll{0%{transform:translateX(0)}30%{transform:translateX(-3px) rotate(-6deg)}60%{transform:translateX(3px) rotate(4deg)}100%{transform:none}}
+@keyframes wheel{to{transform:rotate(360deg)}}
+.cart-link svg{animation:cartIdle 5s ease-in-out 2s infinite}
+@keyframes cartIdle{0%,92%,100%{transform:none}95%{transform:translateX(2px) rotate(3deg)}98%{transform:translateX(-2px) rotate(-3deg)}}
+.signin{position:relative;overflow:hidden;transition:transform .25s,color .25s,box-shadow .3s}
+.signin::before{content:"";position:absolute;inset:0;background:linear-gradient(105deg,transparent 30%,#ffffff40 50%,transparent 70%);transform:translateX(-120%)}
+.signin:hover{transform:translateY(-2px);color:#22c8e6;box-shadow:0 8px 20px -10px #22c8e6}
+.signin:hover::before{animation:shine .8s ease}
+.signin:active{transform:scale(.95)}
+@keyframes shine{to{transform:translateX(120%)}}
+@media(prefers-reduced-motion:reduce){.ref-header,.cart-link svg,.cart-link svg circle,.signin::before{animation:none!important}}
