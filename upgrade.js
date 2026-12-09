@@ -184,3 +184,28 @@ b.addEventListener('pointermove',e=>{const r=b.getBoundingClientRect();b.style.s
   links.forEach(a=>a.addEventListener('click',e=>{a.classList.remove('tap');void a.offsetWidth;a.classList.add('tap');
     if(a.dataset.dock==='home'){e.preventDefault();scrollTo({top:0,behavior:'smooth'})}}));
 })();
+// touch / mobile hero: parallax film, boot class, self-lighting wordmark figures
+(()=>{
+  const hero=document.querySelector('.hero');if(!hero)return;
+  const mobile=matchMedia('(max-width:650px)'),reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
+  if(mobile.matches&&!reduce){
+    hero.classList.add('boot');setTimeout(()=>hero.classList.remove('boot'),2600);
+    const film=hero.querySelector('.film');let raf=0;
+    addEventListener('scroll',()=>{if(raf)return;raf=requestAnimationFrame(()=>{raf=0;const y=Math.min(scrollY,700);film.style.setProperty('--py',(y*.22).toFixed(1)+'px')})},{passive:true});
+  }
+  const touch=matchMedia('(hover:none)').matches;
+  const wm=hero.querySelector('.wordmark');if(!wm||!touch||reduce)return;
+  const W=1556,H=577;
+  const figs=[[125,40,365,350],[415,50,620,345],[676,0,1150,355],[1050,130,1460,376]].map(([x0,y0,x1,y1])=>{
+    const im=document.createElement('img');im.className='wordmark-fig tch';im.src='assets/wordmark-fill.png?v=13';im.alt='';im.setAttribute('aria-hidden','true');
+    im.style.clipPath=`inset(${100*y0/H}% ${100*(W-x1)/W}% ${100*(H-y1)/H}% ${100*x0/W}%)`;
+    wm.appendChild(im);return {im,x0,y0,x1,y1};
+  });
+  const pulse=(f,ms)=>{f.im.style.opacity=1;clearTimeout(f.t);f.t=setTimeout(()=>f.im.style.opacity=0,ms)};
+  let k=0;const cycle=()=>{if(!document.hidden)pulse(figs[k++%figs.length],1500);};
+  setTimeout(()=>{cycle();setInterval(cycle,1100)},1400);
+  const touchAt=e=>{const t=e.touches?e.touches[0]:e,b=wm.getBoundingClientRect();
+    const px=(t.clientX-b.left)*W/b.width,py=(t.clientY-b.top)*H/b.height;
+    figs.forEach(f=>{const dx=Math.max(f.x0-px,0,px-f.x1),dy=Math.max(f.y0-py,0,py-f.y1);if(Math.hypot(dx,dy)<120)pulse(f,1800)})};
+  wm.addEventListener('touchstart',touchAt,{passive:true});wm.addEventListener('touchmove',touchAt,{passive:true});
+})();
