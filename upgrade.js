@@ -219,3 +219,14 @@ b.addEventListener('pointermove',e=>{const r=b.getBoundingClientRect();b.style.s
     figs.forEach(f=>{const dx=Math.max(f.x0-px,0,px-f.x1),dy=Math.max(f.y0-py,0,py-f.y1);if(Math.hypot(dx,dy)<120)pulse(f,1800)})};
   wm.addEventListener('touchstart',touchAt,{passive:true});wm.addEventListener('touchmove',touchAt,{passive:true});
 })();
+// mobile footer: per-block reveal
+(()=>{
+  const f=document.querySelector('.ref-footer');if(!f||!matchMedia('(max-width:650px)').matches)return;
+  f.classList.add('ft-m');
+  f.querySelectorAll('.footer-cols>section').forEach(sec=>{
+    [...sec.querySelectorAll(':scope>a:not(.brand),:scope>p')].forEach((e,i)=>e.style.setProperty('--k',i));
+    [...sec.querySelectorAll('.social a')].forEach((e,i)=>e.style.setProperty('--k',i));
+  });
+  const io=new IntersectionObserver((en)=>en.forEach(e=>{if(e.isIntersecting){e.target.classList.add('ft-in');io.unobserve(e.target)}}),{threshold:.12,rootMargin:'0px 0px -6% 0px'});
+  f.querySelectorAll('.footer-cols>section,.footer-base').forEach(e=>io.observe(e));
+})();
