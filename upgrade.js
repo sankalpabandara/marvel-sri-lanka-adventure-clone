@@ -167,13 +167,9 @@ b.addEventListener('pointermove',e=>{const r=b.getBoundingClientRect();b.style.s
 // mobile dock: sliding active pill and tap bounce
 (()=>{
   const dock=document.querySelector('.mobile-dock');if(!dock)return;
-  if(dock.querySelectorAll('a').length!==5||!dock.querySelector('[data-dock="home"]')){
+  if(dock.querySelectorAll('a').length!==6||!dock.querySelector('[data-dock="about"]')){
     const ic=p=>'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+p+'</svg>';
-    const it=[['#top','home','<path d="M3 11l9-7.5 9 7.5"/><path d="M5.5 9.5V20h13V9.5"/><path d="M10 20v-5.5h4V20"/>','Home'],
-      ['https://new.themarvelsrilanka.com/events','','<rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/><path d="M8 14h.01M12 14h.01M16 14h.01M8 17.5h.01M12 17.5h.01"/>','Events'],
-      ['#experiences','','<circle cx="12" cy="12" r="9"/><path d="M15.8 8.2l-2 5.6-5.6 2 2-5.6z"/>','Daily'],
-      ['https://new.themarvelsrilanka.com/tours','','<path d="M9 4L3.5 6v14L9 18l6 2 5.5-2V4L15 6z"/><path d="M9 4v14M15 6v14"/>','Tours'],
-      ['#gear','','<path d="M5 8h14l-1 12H6z"/><path d="M9 8V6.5a3 3 0 016 0V8"/>','Shop']];
+    const it=[["#top","home","<path d=\"M3 11l9-7.5 9 7.5\"/><path d=\"M5.5 9.5V20h13V9.5\"/><path d=\"M10 20v-5.5h4V20\"/>","Home"],["https://new.themarvelsrilanka.com/events","","<rect x=\"3.5\" y=\"5\" width=\"17\" height=\"15.5\" rx=\"2.5\"/><path d=\"M3.5 10h17M8 3v4M16 3v4\"/><path d=\"M8 14h.01M12 14h.01M16 14h.01M8 17.5h.01M12 17.5h.01\"/>","Events"],["#experiences","","<circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"M15.8 8.2l-2 5.6-5.6 2 2-5.6z\"/>","Daily"],["https://new.themarvelsrilanka.com/tours","","<path d=\"M9 4L3.5 6v14L9 18l6 2 5.5-2V4L15 6z\"/><path d=\"M9 4v14M15 6v14\"/>","Tours"],["#gear","","<path d=\"M5 8h14l-1 12H6z\"/><path d=\"M9 8V6.5a3 3 0 016 0V8\"/>","Shop"],["https://new.themarvelsrilanka.com/about","about","<circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"M12 11v5.5\"/><path d=\"M12 7.6h.01\"/>","About"]];
     dock.innerHTML=it.map(([h,d,p,l])=>'<a href="'+h+'"'+(d?' data-dock="'+d+'"':'')+'>'+ic(p)+l+'</a>').join('');
   }
   dock.style.setProperty('--dock-n',dock.querySelectorAll('a').length);
@@ -229,4 +225,24 @@ b.addEventListener('pointermove',e=>{const r=b.getBoundingClientRect();b.style.s
   });
   const io=new IntersectionObserver((en)=>en.forEach(e=>{if(e.isIntersecting){e.target.classList.add('ft-in');io.unobserve(e.target)}}),{threshold:.12,rootMargin:'0px 0px -6% 0px'});
   f.querySelectorAll('.footer-cols>section,.footer-base').forEach(e=>io.observe(e));
+})();
+// mobile dock: About opens a sheet with the About links
+(()=>{
+  const dock=document.querySelector('.mobile-dock');if(!dock)return;
+  const about=dock.querySelector('[data-dock="about"]');const src=document.querySelectorAll('.nav-dropdown>div a');
+  if(!about||!src.length)return;
+  const sheet=document.createElement('div');sheet.className='dock-sheet';sheet.setAttribute('role','menu');
+  sheet.innerHTML='<h4>About The Marvel</h4>'+[...src].map((a,i)=>'<a role="menuitem" style="--k:'+i+'" href="'+a.getAttribute('href')+'">'+a.textContent+'</a>').join('');
+  document.body.appendChild(sheet);
+  const close=()=>{sheet.classList.remove('open');about.classList.remove('on');about.setAttribute('aria-expanded','false');if(prev!=null)dock.style.setProperty('--dock-i',prev);if(!hadActive)dock.classList.remove('has-active')};
+  let prev=null,hadActive=false;
+  about.setAttribute('aria-haspopup','true');about.setAttribute('aria-expanded','false');
+  about.addEventListener('click',e=>{e.preventDefault();
+    if(sheet.classList.contains('open')){close();return}
+    prev=dock.style.getPropertyValue('--dock-i')||null;hadActive=dock.classList.contains('has-active');
+    const i=[...dock.querySelectorAll('a')].indexOf(about);dock.style.setProperty('--dock-i',i);dock.classList.add('has-active');about.classList.add('on');
+    sheet.classList.add('open');about.setAttribute('aria-expanded','true')});
+  document.addEventListener('click',e=>{if(sheet.classList.contains('open')&&!sheet.contains(e.target)&&!about.contains(e.target))close()});
+  document.addEventListener('keydown',e=>{if(e.key==='Escape')close()});
+  sheet.addEventListener('click',e=>{if(e.target.closest('a'))close()});
 })();

@@ -322,3 +322,20 @@ h2.hx::after{width:64px;transition:transform .9s cubic-bezier(.2,.8,.2,1) .45s,w
  .footer-base{text-align:center;justify-content:center;flex-wrap:wrap}
 }
 @media(prefers-reduced-motion:reduce){.ref-footer.ft-m *{opacity:1!important;translate:none!important;scale:none!important;transform:none!important;transition:none!important;animation:none!important}}
+/* mobile: top nav removed, dock is the navigation (6 buttons + About sheet) */
+@media(max-width:650px){
+ .ref-header #nav{display:none!important}
+ .ref-header{height:auto!important;min-height:60px;grid-template-areas:"brand tools"!important;padding-top:6px!important;padding-bottom:6px!important}
+ .mobile-dock{grid-template-columns:repeat(var(--dock-n,6),1fr)!important;padding:6px 6px!important}
+ .mobile-dock .dock-pill{margin-left:6px;width:calc((100% - 12px)/var(--dock-n,6))!important}
+ .mobile-dock a{font-size:.64rem!important;min-width:0;letter-spacing:0}
+ .mobile-dock a svg{width:22px!important;height:22px!important}
+ .dock-sheet{position:fixed;left:14px;right:14px;bottom:calc(96px + env(safe-area-inset-bottom));z-index:9;display:grid;grid-template-columns:1fr 1fr;gap:6px;padding:12px;border-radius:22px;border:1.5px solid #ffffff4d;
+  background:linear-gradient(135deg,#ffffff26,#ffffff0a),#0f1824cc;-webkit-backdrop-filter:blur(22px) saturate(1.6);backdrop-filter:blur(22px) saturate(1.6);box-shadow:0 18px 40px -10px #000c;
+  opacity:0;visibility:hidden;transform:translateY(16px) scale(.96);transform-origin:50% 100%;transition:opacity .3s,transform .45s cubic-bezier(.3,1.4,.5,1),visibility 0s .45s}
+ .dock-sheet.open{opacity:1;visibility:visible;transform:none;transition:opacity .3s,transform .45s cubic-bezier(.3,1.4,.5,1),visibility 0s}
+ .dock-sheet a{display:block;padding:11px 12px;border-radius:12px;color:#e6edf5;font:600 .82rem "DM Sans",sans-serif;background:#ffffff0d;opacity:0;transform:translateY(8px);transition:opacity .3s,transform .4s cubic-bezier(.2,.8,.2,1),background .2s}
+ .dock-sheet.open a{opacity:1;transform:none;transition-delay:calc(var(--k,0)*35ms + .08s)}
+ .dock-sheet a:active{background:#22c8e633;color:#fff}
+ .dock-sheet h4{grid-column:1/-1;margin:0 0 2px 4px;font:700 .68rem "DM Sans",sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#22c8e6}
+}
