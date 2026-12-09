@@ -77,3 +77,16 @@
   });
   wm.addEventListener('pointerleave',()=>{px=py=-1e4;kick();});
 })();
+// stats: reveal, count-up numbers, start icon animations
+(()=>{
+  const s=document.querySelector('.stats');if(!s)return;
+  const nums=[...s.querySelectorAll('strong')].map(e=>({e,t:e.textContent,n:parseFloat(e.textContent.replace(/,/g,'')),suf:e.textContent.replace(/[\d,.]/g,'')}));
+  const run=()=>{s.classList.add('go');
+    if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+    const t0=performance.now();
+    const f=t=>{const p=Math.min(1,(t-t0)/1500),k=1-Math.pow(1-p,3);
+      nums.forEach(o=>{o.e.textContent=Math.round(o.n*k).toLocaleString('en-US')+o.suf});
+      if(p<1)requestAnimationFrame(f);else nums.forEach(o=>o.e.textContent=o.t)};
+    requestAnimationFrame(f)};
+  new IntersectionObserver((en,ob)=>{if(en[0].isIntersecting){ob.disconnect();run()}},{threshold:.4}).observe(s);
+})();
