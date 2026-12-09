@@ -246,3 +246,11 @@ b.addEventListener('pointermove',e=>{const r=b.getBoundingClientRect();b.style.s
   document.addEventListener('keydown',e=>{if(e.key==='Escape')close()});
   sheet.addEventListener('click',e=>{if(e.target.closest('a'))close()});
 })();
+// mobile header: tap feedback for cart and sign-in
+(()=>{
+  if(!matchMedia('(max-width:650px)').matches)return;
+  const cart=document.querySelector('.cart-link'),si=document.querySelector('.nav-tools .signin');
+  const flash=(el,cls,ms)=>{el.classList.add(cls);setTimeout(()=>el.classList.remove(cls),ms)};
+  if(cart)cart.addEventListener('touchstart',()=>flash(cart,'tapfill',900),{passive:true});
+  if(si)si.addEventListener('touchstart',e=>{const b=si.getBoundingClientRect(),t=e.touches[0];si.style.setProperty('--mx',(t.clientX-b.left)+'px');flash(si,'ripple',700)},{passive:true});
+})();
