@@ -208,3 +208,9 @@ h2.hx::after{width:64px;transition:transform .9s cubic-bezier(.2,.8,.2,1) .45s,w
 .giveaway .ga-x:hover{background:#ffffff40}
 @media(max-width:640px){.giveaway{--ga-right:60px;padding:0 10px;gap:8px}.giveaway .ga-text{font-size:.68rem;letter-spacing:.03em}.giveaway .ga-btn{padding:5px 10px}}
 @media(prefers-reduced-motion:reduce){.giveaway,.giveaway::before,.giveaway .ga-ico,.giveaway .ga-btn{animation:none!important;transition:none}}
+/* giveaway alert: match site theme (navy + cyan) */
+.giveaway{background:linear-gradient(100deg,#0e2a38 0%,#101725 60%);border-right:1px solid #22c8e655;box-shadow:inset 0 -2px 0 #22c8e6}
+.giveaway::before{background:linear-gradient(105deg,transparent 35%,#22c8e62e 50%,transparent 65%)}
+.giveaway .ga-text b{color:#22c8e6}
+.giveaway .ga-btn{background:#22c8e6;color:#06121c}
+@keyframes gaPulse{0%{box-shadow:0 0 0 0 #22c8e699}70%,100%{box-shadow:0 0 0 10px #22c8e600}}
