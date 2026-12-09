@@ -1,0 +1,309 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Marvel Sri Lanka | Adventures & Expeditions</title><meta name="description" content="Explore waterfall abseiling, rope jumping, jet ski tours and more Sri Lankan adventures with The Marvel.">
+<link rel="icon" href="assets/logo.png"><link rel="stylesheet" href="assets/fonts.css"><link rel="stylesheet" href="style.css"><script src="adventures.js" defer></script><link rel="stylesheet" href="assets/leaflet/leaflet.css"><link rel="stylesheet" href="assets/openmap/maplibre-gl.css"><link rel="stylesheet" href="reference.css">
+<script defer src="assets/leaflet/leaflet.js"></script><script defer src="assets/openmap/maplibre-gl.js"></script><script defer src="assets/openmap/leaflet-maplibre-gl.js"></script><script defer src="assets/reference/coastlines.js"></script><script defer src="reference.js"></script></head>
+<body>
+<header class="ref-header">
+<a class="brand" href="https://new.themarvelsrilanka.com/" aria-label="The Marvel Sri Lanka home"><img src="assets/logo.png" alt="The Marvel Sri Lanka Adventures & Expeditions"></a>
+<nav id="nav" aria-label="Main navigation">
+<a href="https://new.themarvelsrilanka.com/events">Events</a>
+<a href="https://new.themarvelsrilanka.com/daily-activities">Daily Activities</a>
+<a href="https://new.themarvelsrilanka.com/tours">Tours</a>
+<a class="" href="https://new.themarvelsrilanka.com/shop">Shop</a>
+<details class="nav-dropdown">
+<summary>About</summary>
+<div>
+<a class="" href="https://new.themarvelsrilanka.com/about">About us</a>
+<a class="" href="https://new.themarvelsrilanka.com/team">Meet the team</a>
+<a class="" href="https://new.themarvelsrilanka.com/roadmap">Road map</a>
+<a class="" href="https://new.themarvelsrilanka.com/achievements">Achievements</a>
+<a class="" href="https://new.themarvelsrilanka.com/safety">Safety standards</a>
+<a class="" href="https://new.themarvelsrilanka.com/safety#certifications">Certifications</a>
+<a class="" href="https://new.themarvelsrilanka.com/safety#insurance">Insurance &amp; refunds</a>
+<a class="" href="https://new.themarvelsrilanka.com/partners">Our partners</a>
+<a class="" href="https://new.themarvelsrilanka.com/policies">Policies</a>
+<a class="" href="https://new.themarvelsrilanka.com/policies#downloads">Downloads</a>
+<a class="" href="https://new.themarvelsrilanka.com/faq">FAQ</a></div></details>
+</nav>
+<div class="nav-tools">
+<select id="currency" aria-label="Display currency">
+<option>USD</option>
+<option>LKR</option>
+<option>EUR</option>
+<option>GBP</option>
+<option>AUD</option>
+<option>SGD</option>
+<option>AED</option>
+<option>INR</option>
+<option>CAD</option>
+<option>QAR</option></select>
+<a class="cart-link" href="https://new.themarvelsrilanka.com/cart" aria-label="Open shopping cart"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M2 3h3l2.4 12h11.8l2-9H6M8 18h11"/><circle cx="9" cy="21" r="1"/><circle cx="18" cy="21" r="1"/></svg></a>
+<a class="signin" href="https://new.themarvelsrilanka.com/account">Sign in</a>
+</div></header>
+<main>
+<section class="hero" aria-label="Featured adventures">
+<div class="film" aria-hidden="true"><video id="hero-film" muted loop playsinline preload="metadata" poster="assets/hero-poster.jpg"><source src="assets/hero-film.mp4" type="video/mp4"></video></div>
+<div class="intro">
+<h1 class="wordmark">
+  <img class="wordmark-base" src="assets/wordmark-artwork.png" width="1556" height="577" alt="The Marvel Sri Lanka — Adventures &amp; Expeditions">
+  <img class="wordmark-light" src="assets/wordmark-light.png" alt="" aria-hidden="true">
+</h1>
+<div class="hero-actions"><a class="cta" href="#experiences">Explore adventures</a><a class="watch-link" href="#adventure-film"><i data-icon="play"></i>Watch video</a></div>
+</div>
+<div class="feature" aria-roledescription="carousel" aria-label="Adventure collections">
+<div class="feature-head"><span class="dash"></span><strong id="group-title">Extreme adventures</strong><span class="filler"></span><span class="collection-marks" aria-hidden="true"><i class="active"></i><i></i><i></i></span><div class="transport">
+<button class="control" id="next" aria-label="Next three adventures"><i data-icon="next"></i></button></div></div>
+<div class="window" id="window"><div class="track" id="track"></div></div>
+</div></section>
+<section class="stats" aria-label="The Marvel in numbers">
+<div><img src="assets/stat-trail-boot.svg" width="96" height="82" alt=""><p><strong>9+</strong><span>Years of experience</span></p></div>
+<div><img src="assets/stat-raft-crew.svg" width="96" height="82" alt=""><p><strong>15,000+</strong><span>Adventurers</span></p></div>
+<div><img src="assets/stat-route-log.svg" width="96" height="82" alt=""><p><strong>2,500+</strong><span>Activities completed</span></p></div>
+<div><img src="assets/stat-locking-gate.svg" width="96" height="82" alt=""><p><strong>100%</strong><span>Safety record</span></p></div>
+</section>
+<section class="experiences" id="experiences" aria-labelledby="trending-title">
+  <div class="section-title"><h2 id="trending-title">Trending adventures</h2><a href="https://new.themarvelsrilanka.com/activities">View all activities ↗</a></div>
+  <div class="filters" id="terrain" role="group" aria-label="Filter trending adventures"></div>
+  <div class="grid" id="grid" aria-label="Adventure cards"></div>
+  <div class="rail-controls" id="adventure-controls"><button type="button" id="adventure-prev" aria-label="Previous adventures">‹</button><button type="button" id="adventure-next" aria-label="Next adventures">›</button></div>
+</section>
+<section class="ref-section finder-map" aria-labelledby="map-title">
+<div class="ref-inner">
+<div class="ref-eyebrow">One island. So much to explore.</div>
+<div class="ref-title">
+<h2 id="map-title">Find your next adventure.</h2><span class="map-country">⌖ &nbsp; Sri Lanka</span></div>
+<div id="map-shell">
+<div id="island-map" aria-label="Adventure locations in Sri Lanka"></div>
+<div class="map-filter">
+<label><span aria-hidden="true">⌕</span>
+<input id="map-search" type="search" placeholder="Search adventures or places…" aria-label="Search adventures or places"></label>
+<div class="map-options">
+<div class="map-count">Activities <span id="map-count"></span></div>
+<div id="map-filters" role="group" aria-label="Filter map by adventure"></div>
+<p id="map-empty" hidden>No matching adventures.</p></div></div>
+<div class="map-tools"><button id="map-tour" type="button" title="Pause location tour" aria-label="Pause location tour">Ⅱ</button>
+<button type="button" id="map-expand" aria-label="View full map" title="View full map">⛶</button>
+<button type="button" id="map-plus" aria-label="Zoom in">+</button>
+<button type="button" id="map-minus" aria-label="Zoom out">−</button>
+<button type="button" id="map-reset" aria-label="Show all locations" title="Show all locations">◎</button></div></div>
+<details class="more-places">
+<summary>Explore more places</summary>
+<div class="finder more-picker">
+<div class="finder-copy">
+<div class="eyebrow"><i data-icon="pin"></i> Explore by place</div>
+  <p>Start with a place. Pick a spot to see what you can do there.</p>
+  <label for="destination">Where would you like to go?</label>
+<select id="destination"></select></div>
+  <a class="destination-card" id="destination-card"><img alt="" id="destination-photo">
+<div><span id="place-name"></span>
+<h3 id="place-activity"></h3><span class="destination-link">Explore this adventure ↗</span></div></a>
+</div></details>
+</div>
+</section>
+<section class="cinema" id="adventure-film" aria-labelledby="film-title">
+  <div class="cinema-header">
+    <div class="eyebrow"><span class="dash"></span> The island film <span class="dash"></span></div>
+    <h2 id="film-title">Which one would you try?</h2>
+    <p>Join our crew for a look at rafting, hiking and waterfall adventures across Sri Lanka.</p>
+  </div>
+  <div class="screen">
+    <video id="watch-player" aria-label="Eight adventures in Sri Lanka with The Marvel" controls playsinline preload="none" poster="assets/hero-poster.jpg"><source src="assets/island-film.mp4" type="video/mp4"></video>
+    <button id="film-play" type="button" hidden><i data-icon="play"></i> Play the film</button>
+  </div>
+  <a class="cinema-link" href="#experiences">Find your adventure <span aria-hidden="true">↗</span></a>
+</section>
+<section class="ref-section ref-trip">
+<div class="ref-inner">
+<div class="ref-eyebrow">Your island. Your itinerary.</div>
+<h2>Plan my trip</h2>
+<p>Beaches, highlands, river camps and outdoor days. A Sri Lankan journey built around your dates, your pace and your people.</p>
+<div class="trip-features"><span><i data-icon="mountain"></i> Highlands</span><span><i data-icon="waves"></i> Coast</span><span><i data-icon="flag"></i> River camps</span><span><i data-icon="pin"></i> Custom routes</span></div>
+<div class="trip-actions">
+<a class="cta" href="https://new.themarvelsrilanka.com/tours/new">Plan My Trip →</a>
+<a class="watch-link" href="https://new.themarvelsrilanka.com/tours">Explore round tours →</a></div>
+<small>Custom routes · Private groups · Flexible dates</small></div>
+</section>
+<section class="ref-section" id="gear">
+<div class="ref-inner">
+<div class="ref-eyebrow">A little Marvel, every day.</div>
+<div class="shop-heading"><h2>The Marvel Shop</h2><a class="shop-all" href="https://new.themarvelsrilanka.com/shop">Shop all</a></div>
+<div class="gear-filters" role="group" aria-label="Filter merchandise">
+  <button type="button" aria-pressed="true">All gear</button>
+  <button type="button" aria-pressed="false">Apparel</button>
+  <button type="button" aria-pressed="false">Accessories</button>
+</div>
+<div class="products">
+<a class="product" href="https://new.themarvelsrilanka.com/shop/adventure-snapback-cap"><img src="assets/reference/cap.webp" loading="lazy" alt="">
+<div>
+<small>Accessories</small>
+<h3>Adventure Snapback Cap</h3>
+<strong data-price="2500"></strong><span class="product-options">View options</span></div></a>
+<a class="product" href="https://new.themarvelsrilanka.com/shop/marvel-explorer-hoodie"><img src="assets/reference/hoodie.webp" loading="lazy" alt="">
+<div>
+<small>Apparel</small>
+<h3>Explorer Hoodie</h3>
+<strong data-price="8500"></strong><span class="product-options">View options</span></div></a>
+<a class="product" href="https://new.themarvelsrilanka.com/shop/marvel-adventure-tee-black"><img src="assets/reference/tee.webp" loading="lazy" alt="">
+<div>
+<small>Apparel</small>
+<h3>The Marvel Adventure Tee</h3>
+<strong data-price="4500"></strong><span class="product-options">View options</span></div></a></div>
+</div>
+</section>
+<section class="ref-section">
+<div class="ref-inner">
+<div class="ref-eyebrow">From our adventurers</div>
+<div class="ref-title">
+<h2>Google reviews</h2>
+<div class="review-nav"><span id="review-count"></span>
+<button type="button" id="review-play" aria-label="Pause automatic reviews">Ⅱ</button><button aria-label="Previous reviews" id="review-prev">‹</button>
+<button aria-label="Next reviews" id="review-next">›</button></div></div>
+<div class="review-row">
+<article class="review">
+<div class="stars" aria-label="5 out of 5 stars">★★★★★</div><span class="quote-mark" aria-hidden="true">“</span>
+<blockquote>Absolutely incredible experience! The guides were professional and made me feel completely safe. The waterfall was breathtaking and I can&#x27;t wait to come back for more adventures.</blockquote>
+<div class="byline"><span>S</span>
+<div>
+<strong>Sarah Mitchell</strong>
+<small>Jan 2026 · Google review</small></div>
+<a href="https://g.page/r/CZCUzqjBqlrPEBI" aria-label="View reviews on Google">↗</a></div></article>
+<article class="review">
+<div class="stars" aria-label="5 out of 5 stars">★★★★★</div><span class="quote-mark" aria-hidden="true">“</span>
+<blockquote>Best rafting experience of my life! The rapids were exciting, the scenery was stunning, and the team was fantastic. Highly recommended for anyone visiting Sri Lanka.</blockquote>
+<div class="byline"><span>M</span>
+<div>
+<strong>Michael Chen</strong>
+<small>Jan 2026 · Google review</small></div>
+<a href="https://g.page/r/CZCUzqjBqlrPEBI" aria-label="View reviews on Google">↗</a></div></article>
+<article class="review">
+<div class="stars" aria-label="5 out of 5 stars">★★★★★</div><span class="quote-mark" aria-hidden="true">“</span>
+<blockquote>This was the most thrilling experience of my travels! The Marvel team is incredibly professional and safety-conscious. Worth every penny for this once-in-a-lifetime adventure.</blockquote>
+<div class="byline"><span>E</span>
+<div>
+<strong>Emma Johansson</strong>
+<small>Jan 2026 · Google review</small></div>
+<a href="https://g.page/r/CZCUzqjBqlrPEBI" aria-label="View reviews on Google">↗</a></div></article>
+<article class="review">
+<div class="stars" aria-label="5 out of 5 stars">★★★★★</div><span class="quote-mark" aria-hidden="true">“</span>
+<blockquote>Perfect mix of adventure and nature. The mangrove kayaking was peaceful yet exciting. Our guide knew every hidden spot. Truly a memorable experience in Sri Lanka.</blockquote>
+<div class="byline"><span>D</span>
+<div>
+<strong>David Müller</strong>
+<small>Dec 2025 · Google review</small></div>
+<a href="https://g.page/r/CZCUzqjBqlrPEBI" aria-label="View reviews on Google">↗</a></div></article>
+<article class="review">
+<div class="stars" aria-label="5 out of 5 stars">★★★★★</div><span class="quote-mark" aria-hidden="true">“</span>
+<blockquote>The sunrise hike to World&#x27;s End was absolutely worth waking up at 4 AM! Stunning views and our guide was very knowledgeable about the local flora and fauna.</blockquote>
+<div class="byline"><span>S</span>
+<div>
+<strong>Sophie Laurent</strong>
+<small>Dec 2025 · Google review</small></div>
+<a href="https://g.page/r/CZCUzqjBqlrPEBI" aria-label="View reviews on Google">↗</a></div></article>
+<article class="review">
+<div class="stars" aria-label="5 out of 5 stars">★★★★★</div><span class="quote-mark" aria-hidden="true">“</span>
+<blockquote>Conquered my fear of heights thanks to The Marvel team! They were so encouraging and the safety measures gave me confidence. The waterfall abseil was unforgettable.</blockquote>
+<div class="byline"><span>J</span>
+<div>
+<strong>Jessica Wong</strong>
+<small>Nov 2025 · Google review</small></div>
+<a href="https://g.page/r/CZCUzqjBqlrPEBI" aria-label="View reviews on Google">↗</a></div></article></div>
+<div class="ref-foot"><span>The moments, in their own words.</span>
+<a href="https://g.page/r/CZCUzqjBqlrPEBI">All reviews on Google ↗</a></div></div>
+</section>
+<section class="ref-section">
+<div class="ref-inner">
+<div class="ref-eyebrow">On the ground. Together.</div>
+<h2>Partners</h2>
+<div class="ref-foot intro-foot"><span>Venues, brands, and operators we work with in the field.</span>
+<a class="" href="https://new.themarvelsrilanka.com/partners">Partner enquiries →</a></div>
+<div class="orgs" style="--org-count:4">
+<div class="org">
+<div><img src="assets/reference/cinnamon.webp" alt="" loading="lazy"></div>
+<strong>Cinnamon Hotels</strong>
+<small>Premium hospitality partner</small></div>
+<div class="org">
+<div><img src="assets/reference/sltda.webp" alt="" loading="lazy"></div>
+<strong>Sri Lanka Tourism</strong>
+<small>National tourism development authority</small></div>
+<div class="org">
+<div><img src="assets/reference/petzl.webp" alt="" loading="lazy"></div>
+<strong>Petzl</strong>
+<small>Professional climbing &amp; safety equipment</small></div>
+<div class="org">
+<div><img src="assets/reference/camp.webp" alt="" loading="lazy"></div>
+<strong>CAMP Safety</strong>
+<small>Professional work-at-height equipment</small></div></div></div>
+</section>
+<section class="ref-section">
+<div class="ref-inner">
+<div class="ref-eyebrow">Training &amp; standards</div>
+<h2>Certified institutions</h2>
+<div class="ref-foot intro-foot"><span>The bodies our guides train with and the standards those qualifications follow.</span>
+<a class="" href="https://new.themarvelsrilanka.com/certifications">Training &amp; qualifications →</a></div>
+<div class="orgs" style="--org-count:3">
+<div class="org">
+<div><img src="assets/reference/irf.webp" alt="" loading="lazy"></div>
+<strong>International Rafting Federation</strong>
+<small>Rafting standards</small></div>
+<div class="org">
+<div><img src="assets/reference/ukc.webp" alt="" loading="lazy"></div>
+<strong>UK Canyoning Association</strong>
+<small>Canyoning training</small></div>
+<div class="org">
+<div><img src="assets/reference/r3.webp" alt="" loading="lazy"></div>
+<strong>Rescue 3 International</strong>
+<small>Rescue qualifications</small></div></div></div>
+</section>
+</main>
+<footer class="ref-footer">
+<div class="ref-inner">
+<div class="footer-cols">
+<section>
+<h3>WhatsApp community</h3>
+<p>Updates, early event access, and a channel for people who jump with us.</p>
+<form id="community" action="https://whatsapp.com/channel/0029VaEERAT1NCrVMlWSo93P" target="_blank" rel="noopener">
+<label>Name<input required autocomplete="name" placeholder="Your name"></label>
+<label>WhatsApp number<input required type="tel" autocomplete="tel" placeholder="+94 77 123 4567"></label>
+<label>Email<input required type="email" autocomplete="email" placeholder="you@example.com"></label>
+<button class="cta">Join community</button></form>
+</section>
+<section>
+<a class="brand" href="https://new.themarvelsrilanka.com/"><img src="assets/logo.png" alt="The Marvel Sri Lanka"></a>
+<p>Guided adventures on Sri Lanka’s waterfalls, rivers, and canyons.</p>
+<div class="social">
+<a href="https://facebook.com/themarvelsrilanka">Facebook</a>
+<a href="https://instagram.com/themarvelsrilanka">Instagram</a>
+<a href="https://youtube.com/@themarvelsrilanka">YouTube</a>
+<a href="https://wa.me/+94775280881">WhatsApp</a></div>
+</section>
+<section>
+<h3>Explore</h3>
+<a class="" href="https://new.themarvelsrilanka.com/about">About</a>
+<a class="" href="https://new.themarvelsrilanka.com/team">Our Team</a>
+<a class="" href="https://new.themarvelsrilanka.com/roadmap">Road Map</a>
+<a class="" href="https://new.themarvelsrilanka.com/achievements">Achievements</a>
+<a class="" href="https://new.themarvelsrilanka.com/safety">Safety</a>
+<a class="" href="https://new.themarvelsrilanka.com/certifications">Certifications</a>
+<a class="" href="https://new.themarvelsrilanka.com/partners">Partners</a>
+<a class="" href="https://new.themarvelsrilanka.com/policies">Policies</a>
+<a class="" href="https://new.themarvelsrilanka.com/faq">FAQ</a>
+<a class="" href="https://new.themarvelsrilanka.com/contact">Contact</a>
+</section>
+<section>
+<h3>Contact</h3>
+<a href="tel:+94775280881">+94 (77) 528 0881</a>
+<a href="mailto:themarvelsrilanka@gmail.com">themarvelsrilanka@gmail.com</a>
+<p>Colombo, Sri Lanka</p>
+</section></div>
+<div class="footer-base"><span>© 2026 The Marvel Adventures &amp; Expeditions (Pvt) Ltd. All rights reserved. Developed by <a href="https://ellexis.lk/">Ellexis Technologies</a></span>
+<div>
+<a class="" href="https://new.themarvelsrilanka.com/policies/privacy">Privacy</a>
+<a class="" href="https://new.themarvelsrilanka.com/policies/terms">Terms</a>
+<a class="" href="https://new.themarvelsrilanka.com/faq">FAQ</a></div></div></div></footer>
+<nav class="mobile-dock" aria-label="Booking and shopping">
+  <a href="#experiences"><i data-icon="ticket"></i>Activities</a>
+  <a href="#gear"><i data-icon="bag"></i>Shop gear</a>
+  <a href="https://new.themarvelsrilanka.com/cart"><i data-icon="basket"></i>Cart</a>
+</nav>
+</body></html>
