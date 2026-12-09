@@ -189,3 +189,22 @@ h2.hx::after{width:64px;transition:transform .9s cubic-bezier(.2,.8,.2,1) .45s,w
 .product .product-options{transition:transform .3s,color .3s}
 .product:hover .product-options{transform:translateX(4px);color:#22c8e6}
 @media(prefers-reduced-motion:reduce){.fx-card{transform:none!important;transition:none}}
+/* giveaway alert in the hero collection bar */
+.feature-head{position:relative}
+.giveaway{position:absolute;left:0;top:0;bottom:0;right:var(--ga-right,96px);display:flex;align-items:center;gap:12px;padding:0 var(--gutter,24px);z-index:5;
+  background:linear-gradient(100deg,#2a1f08 0%,#0f1622 55%);border-right:1px solid #f5b94255;opacity:0;visibility:hidden;transform:translateY(-100%);
+  transition:transform .6s cubic-bezier(.2,.8,.2,1),opacity .4s,visibility 0s .6s;overflow:hidden}
+.giveaway.show{opacity:1;visibility:visible;transform:none;transition:transform .6s cubic-bezier(.2,.8,.2,1),opacity .4s,visibility 0s}
+.giveaway::before{content:"";position:absolute;inset:0;background:linear-gradient(105deg,transparent 35%,#f5b94233 50%,transparent 65%);transform:translateX(-120%);animation:gaShine 3.2s ease-in-out infinite}
+@keyframes gaShine{60%,100%{transform:translateX(120%)}}
+.giveaway .ga-ico{font-size:1.25rem;animation:gaBounce 1.4s ease-in-out infinite;flex:none}
+@keyframes gaBounce{0%,100%{transform:translateY(0) rotate(0)}30%{transform:translateY(-4px) rotate(-12deg)}60%{transform:translateY(0) rotate(8deg)}}
+.giveaway .ga-text{font:700 .8rem/1.2 "DM Sans",sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.giveaway .ga-text b{color:#f5b942}
+.giveaway .ga-btn{flex:none;margin-left:auto;padding:6px 14px;border-radius:999px;background:#f5b942;color:#1a1204;font:800 .75rem "DM Sans",sans-serif;letter-spacing:.06em;text-transform:uppercase;text-decoration:none;position:relative;animation:gaPulse 2s ease-out infinite;transition:transform .25s}
+.giveaway .ga-btn:hover{transform:translateY(-2px) scale(1.05)}
+@keyframes gaPulse{0%{box-shadow:0 0 0 0 #f5b94299}70%,100%{box-shadow:0 0 0 10px #f5b94200}}
+.giveaway .ga-x{flex:none;width:24px;height:24px;border-radius:50%;border:0;background:#ffffff1a;color:#fff;cursor:pointer;font-size:14px;line-height:1}
+.giveaway .ga-x:hover{background:#ffffff40}
+@media(max-width:640px){.giveaway{--ga-right:60px;padding:0 10px;gap:8px}.giveaway .ga-text{font-size:.68rem;letter-spacing:.03em}.giveaway .ga-btn{padding:5px 10px}}
+@media(prefers-reduced-motion:reduce){.giveaway,.giveaway::before,.giveaway .ga-ico,.giveaway .ga-btn{animation:none!important;transition:none}}

@@ -142,3 +142,20 @@ b.addEventListener('pointermove',e=>{const r=b.getBoundingClientRect();b.style.s
   const scan=()=>document.querySelectorAll(sel).forEach(init);
   scan();new MutationObserver(scan).observe(document.body,{childList:true,subtree:true});
 })();
+// giveaway alert: periodically takes over the collection bar
+(()=>{
+  const head=document.querySelector('.feature-head');if(!head)return;
+  if(sessionStorage.getItem('gaDismissed'))return;
+  const tr=head.querySelector('.transport');
+  const ga=document.createElement('div');ga.className='giveaway';ga.setAttribute('role','status');
+  ga.innerHTML='<span class="ga-ico" aria-hidden="true">🎁</span><span class="ga-text">Sign up to <b>win our giveaway</b></span><a class="ga-btn" href="#community">Sign up</a><button type="button" class="ga-x" aria-label="Dismiss giveaway alert">×</button>';
+  head.appendChild(ga);
+  const fit=()=>{if(tr)ga.style.setProperty('--ga-right',(head.getBoundingClientRect().right-tr.getBoundingClientRect().left+6)+'px')};
+  fit();addEventListener('resize',fit);
+  let hover=false,t1,t2,gone=false;
+  ga.addEventListener('pointerenter',()=>hover=true);ga.addEventListener('pointerleave',()=>hover=false);
+  const show=()=>{if(gone)return;fit();ga.classList.add('show');t2=setTimeout(hide,7000)};
+  const hide=()=>{if(hover){t2=setTimeout(hide,2000);return}ga.classList.remove('show');t1=setTimeout(show,12000)};
+  ga.querySelector('.ga-x').addEventListener('click',()=>{gone=true;clearTimeout(t1);clearTimeout(t2);ga.classList.remove('show');sessionStorage.setItem('gaDismissed','1')});
+  t1=setTimeout(show,5000);
+})();
