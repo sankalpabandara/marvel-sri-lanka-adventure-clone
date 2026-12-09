@@ -164,3 +164,19 @@ b.addEventListener('pointermove',e=>{const r=b.getBoundingClientRect();b.style.s
   f.classList.add('ft-ready');
   new IntersectionObserver((en,ob)=>{if(en[0].isIntersecting){f.classList.add('ft-in');ob.disconnect()}},{threshold:.15}).observe(f);
 })();
+// mobile dock: sliding active pill and tap bounce
+(()=>{
+  const dock=document.querySelector('.mobile-dock');if(!dock)return;
+  const links=[...dock.querySelectorAll('a')];
+  const pill=document.createElement('span');pill.className='dock-pill';pill.setAttribute('aria-hidden','true');dock.prepend(pill);
+  const targets=links.map(a=>{const h=a.getAttribute('href');return h&&h.startsWith('#')?document.querySelector(h):null});
+  const setActive=i=>{links.forEach((a,k)=>a.classList.toggle('on',k===i));dock.classList.toggle('has-active',i>=0);if(i>=0)dock.style.setProperty('--dock-i',i)};
+  const io=new IntersectionObserver(en=>{
+    let best=-1,ratio=0;
+    en.forEach(e=>{const i=targets.indexOf(e.target);if(i>=0)e.target._vis=e.isIntersecting?e.intersectionRatio:0});
+    targets.forEach((t,i)=>{if(t&&t._vis>ratio){ratio=t._vis;best=i}});
+    setActive(best);
+  },{threshold:[0,.15,.3,.5,.75]});
+  targets.forEach(t=>t&&io.observe(t));
+  links.forEach(a=>a.addEventListener('click',()=>{a.classList.remove('tap');void a.offsetWidth;a.classList.add('tap')}));
+})();

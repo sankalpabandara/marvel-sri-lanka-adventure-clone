@@ -244,3 +244,23 @@ h2.hx::after{width:64px;transition:transform .9s cubic-bezier(.2,.8,.2,1) .45s,w
 .footer-base a::after{content:"";position:absolute;left:0;right:0;bottom:-3px;height:1px;background:#22c8e6;transform:scaleX(0);transform-origin:right;transition:transform .35s}
 .footer-base a:hover::after{transform:scaleX(1);transform-origin:left}
 @media(prefers-reduced-motion:reduce){.ref-footer::before,.ref-footer::after{animation:none}.ref-footer.ft-ready .footer-cols>section,.ref-footer.ft-ready .footer-base{opacity:1!important;transform:none!important;transition:none}}
+/* animated mobile dock */
+@media(max-width:760px){
+ .mobile-dock{animation:dockIn .7s cubic-bezier(.2,.8,.2,1) .4s both;transition:transform .4s cubic-bezier(.2,.8,.2,1);position:fixed}
+ .mobile-dock.hide{transform:translateY(110%)}
+ @keyframes dockIn{from{transform:translateY(110%);opacity:0}to{transform:none;opacity:1}}
+ .mobile-dock::before{content:"";position:absolute;left:0;right:0;top:-1px;height:2px;background:linear-gradient(90deg,transparent,#22c8e6,#f5b942,#22c8e6,transparent);background-size:300% 100%;animation:ftFlow 5s linear infinite}
+ .mobile-dock .dock-pill{position:absolute;top:5px;left:0;height:48px;width:calc((100% - 24px)/3);margin-left:12px;border-radius:12px;background:linear-gradient(180deg,#10313b,#0d2530);box-shadow:inset 0 0 0 1px #22c8e644,0 0 18px -4px #22c8e688;transform:translateX(calc(var(--dock-i,0)*100%));transition:transform .45s cubic-bezier(.3,1.3,.5,1),opacity .3s;opacity:0;pointer-events:none}
+ .mobile-dock.has-active .dock-pill{opacity:1}
+ .mobile-dock a{position:relative;z-index:1;transition:color .3s,transform .25s;-webkit-tap-highlight-color:transparent}
+ .mobile-dock a[aria-current],.mobile-dock a:active{background:transparent!important}
+ .mobile-dock a.on{color:#79e4f3}
+ .mobile-dock a i,.mobile-dock a svg{transition:transform .45s cubic-bezier(.3,1.6,.5,1)}
+ .mobile-dock a.on i,.mobile-dock a.on svg{transform:translateY(-3px) scale(1.15)}
+ .mobile-dock a:active{transform:scale(.92)}
+ .mobile-dock a.tap i,.mobile-dock a.tap svg{animation:dockTap .5s ease}
+ @keyframes dockTap{30%{transform:translateY(-8px) scale(1.3) rotate(-8deg)}60%{transform:translateY(1px) scale(.95)}}
+ .mobile-dock a[href*="cart"] i,.mobile-dock a[href*="cart"] svg{animation:dockCart 4.5s ease-in-out 2s infinite}
+ @keyframes dockCart{0%,90%,100%{transform:none}94%{transform:translateX(3px) rotate(6deg)}97%{transform:translateX(-3px) rotate(-6deg)}}
+}
+@media(prefers-reduced-motion:reduce){.mobile-dock,.mobile-dock::before,.mobile-dock a i,.mobile-dock a svg,.dock-pill{animation:none!important;transition:none!important}}
