@@ -47,8 +47,6 @@ img.img-ready{opacity:1;transition:opacity .45s ease}
 .shot,.product>img,.org>div,.destination-card{background:#0f1726}
 @keyframes img-shimmer{to{background-position:-200% 0}}
 @media(prefers-reduced-motion:reduce){img.img-load{animation:none}img.img-ready{transition:none}}
-/* hero wordmark: figures always filled (no pointer-reveal needed) */
-.wordmark .wordmark-light{display:block!important;opacity:1!important;-webkit-mask-image:none!important;mask-image:none!important;transition:none}
 /* review cards: real Facebook gallery photo behind every review (fallback layer is also a real photo) */
 .review{position:relative;isolation:isolate;overflow:hidden;border-color:#ffffff26;
   background:
