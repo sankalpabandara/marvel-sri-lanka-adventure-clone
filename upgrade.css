@@ -105,3 +105,34 @@ img.img-ready{opacity:1;transition:opacity .45s ease}
 .signin:active{transform:scale(.95)}
 @keyframes shine{to{transform:translateX(120%)}}
 @media(prefers-reduced-motion:reduce){.ref-header,.cart-link svg,.cart-link svg circle,.signin::before{animation:none!important}}
+/* v2: currency dropdown, proximity-fill cart, premium sign-in */
+.nav-tools select{-webkit-appearance:none;appearance:none;cursor:pointer;padding-right:30px;position:relative;
+  background:#101725 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none' stroke='%2322c8e6' stroke-width='1.8' stroke-linecap='round'%3E%3Cpath d='M1 1.5l5 5 5-5'/%3E%3C/svg%3E") no-repeat right 12px center/11px;
+  transition:border-color .3s,box-shadow .3s,transform .3s,background-position .3s}
+.nav-tools select:hover{border-color:#22c8e6;transform:translateY(-1px);box-shadow:0 6px 18px -8px #22c8e6,inset 0 0 0 1px #22c8e633;background-position:right 10px center}
+.nav-tools select:focus-visible,.nav-tools select:focus{outline:0;border-color:#22c8e6;box-shadow:0 0 0 3px #22c8e640;animation:curPulse 1.6s ease-in-out infinite}
+.nav-tools select.pop{animation:curPop .5s cubic-bezier(.2,1.4,.4,1)}
+@keyframes curPulse{50%{box-shadow:0 0 0 6px #22c8e61a}}
+@keyframes curPop{0%{transform:scale(1)}40%{transform:scale(1.14);box-shadow:0 0 0 6px #22c8e655}100%{transform:scale(1)}}
+/* cart: fills with cyan according to pointer distance */
+.cart-link{--f:0}
+.cart-link svg{overflow:visible}
+.cart-link svg path:first-child{fill:#22c8e6;fill-opacity:calc(var(--f)*.9);stroke:color-mix(in srgb,#fff calc((1 - var(--f))*100%),#22c8e6)}
+.cart-link svg{filter:drop-shadow(0 0 calc(var(--f)*9px) #22c8e6);transform:scale(calc(1 + var(--f)*.18)) rotate(calc(var(--f)*-6deg));animation:none!important;transition:transform .2s}
+.cart-link:hover svg{animation:none}
+.cart-link:hover svg circle{animation:wheel .7s linear;fill:#22c8e6}
+.cart-link.bump svg{animation:cartBump .5s ease!important}
+@keyframes cartBump{30%{transform:scale(1.35) rotate(-10deg)}60%{transform:scale(.95)}}
+/* sign in: gradient pill with sliding arrow and pointer glow */
+.nav-tools .signin{--mx:50%;position:relative;display:inline-flex;align-items:center;gap:8px;text-decoration:none;padding:9px 20px 9px 22px;min-height:0;border-radius:999px;color:#fff;
+  background:linear-gradient(#0f1622,#0f1622) padding-box,linear-gradient(110deg,#22c8e6,#6f7bff,#f5b942,#22c8e6) border-box;background-size:100% 100%,300% 100%;border:1.5px solid transparent;
+  animation:siBorder 5s linear infinite;box-shadow:0 0 0 0 #22c8e600;transition:transform .3s cubic-bezier(.2,.8,.2,1),box-shadow .3s,color .3s}
+.nav-tools .signin::before{content:"";position:absolute;inset:0;border-radius:inherit;z-index:-1;background:radial-gradient(90px circle at var(--mx) 50%,#22c8e6,#1a8fb3 60%,#0f1622 100%);clip-path:circle(0 at var(--mx) 50%);transform:none;transition:clip-path .5s cubic-bezier(.2,.8,.2,1);animation:none}
+.nav-tools .signin::after{content:"→";display:inline-block;transform:translateX(-4px);opacity:.55;transition:transform .35s cubic-bezier(.2,.8,.2,1),opacity .3s;font-weight:700}
+.nav-tools .signin{isolation:isolate;overflow:hidden}
+.nav-tools .signin:hover{transform:translateY(-2px);color:#06121c;box-shadow:0 10px 26px -10px #22c8e6,0 0 0 4px #22c8e61f}
+.nav-tools .signin:hover::before{clip-path:circle(160% at var(--mx) 50%);animation:none}
+.nav-tools .signin:hover::after{transform:translateX(4px);opacity:1}
+.nav-tools .signin:active{transform:scale(.94)}
+@keyframes siBorder{to{background-position:0 0,300% 0}}
+@media(prefers-reduced-motion:reduce){.nav-tools .signin,.nav-tools select{animation:none!important}}

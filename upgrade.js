@@ -90,3 +90,17 @@
     requestAnimationFrame(f)};
   new IntersectionObserver((en,ob)=>{if(en[0].isIntersecting){ob.disconnect();run()}},{threshold:.4}).observe(s);
 })();
+// header tools: cart proximity fill, sign-in pointer glow, currency pop
+(()=>{
+  const cart=document.querySelector('.cart-link'),si=document.querySelector('.nav-tools .signin'),cur=document.getElementById('currency');
+  if(cur)cur.addEventListener('change',()=>{cur.classList.remove('pop');void cur.offsetWidth;cur.classList.add('pop');});
+  if(si)si.addEventListener('pointermove',e=>{const b=si.getBoundingClientRect();si.style.setProperty('--mx',(e.clientX-b.left)+'px')});
+  if(!cart||!matchMedia('(hover:hover) and (pointer:fine)').matches)return;
+  let v=0,t=0,raf=0;
+  const loop=()=>{v+=(t-v)*(t>v?.25:.1);if(Math.abs(t-v)<.01)v=t;cart.style.setProperty('--f',v.toFixed(3));raf=v!==t?requestAnimationFrame(loop):0};
+  addEventListener('pointermove',e=>{
+    const b=cart.getBoundingClientRect(),cx=b.left+b.width/2,cy=b.top+b.height/2,d=Math.hypot(e.clientX-cx,e.clientY-cy);
+    t=Math.max(0,Math.min(1,(110-d)/70));if(!raf)raf=requestAnimationFrame(loop);
+  },{passive:true});
+  cart.addEventListener('click',()=>{cart.classList.remove('bump');void cart.offsetWidth;cart.classList.add('bump')});
+})();
