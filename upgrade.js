@@ -44,3 +44,36 @@
   scan(document);
   new MutationObserver(ms=>ms.forEach(m=>m.addedNodes.forEach(n=>n.nodeType===1&&scan(n)))).observe(document.body,{childList:true,subtree:true});
 })();
+// hero wordmark: per-figure fill that eases in/out with pointer distance
+(()=>{
+  const wm=document.querySelector('.wordmark');
+  if(!wm||!matchMedia('(hover:hover) and (pointer:fine)').matches)return;
+  const W=1556,H=577,R=170;
+  // figure bounds in artwork pixels: [x0,y0,x1,y1]
+  const figs=[[145,60,350,332],[432,66,602,302],[688,0,1058,342],[1168,182,1278,318]].map(([x0,y0,x1,y1])=>{
+    const im=document.createElement('img');im.className='wordmark-fig';im.src='assets/wordmark-light.png';im.alt='';im.setAttribute('aria-hidden','true');
+    im.style.clipPath=`inset(${100*y0/H}% ${100*(W-x1)/W}% ${100*(H-y1)/H}% ${100*x0/W}%)`;
+    wm.appendChild(im);
+    return {im,x0,y0,x1,y1,v:0,t:0};
+  });
+  let px=-1e4,py=-1e4,raf=0;
+  const loop=()=>{
+    let busy=false;
+    for(const f of figs){
+      const dx=Math.max(f.x0-px,0,px-f.x1),dy=Math.max(f.y0-py,0,py-f.y1);
+      const d=Math.hypot(dx,dy);
+      f.t=Math.min(1,Math.max(0,(R-d)/(R*0.6)));
+      f.v+=(f.t-f.v)*(f.t>f.v?0.22:0.09);
+      if(Math.abs(f.t-f.v)<0.004)f.v=f.t;else busy=true;
+      f.im.style.opacity=f.v.toFixed(3);
+    }
+    raf=busy?requestAnimationFrame(loop):0;
+  };
+  const kick=()=>{if(!raf)raf=requestAnimationFrame(loop)};
+  wm.addEventListener('pointermove',e=>{
+    if(e.pointerType!=='mouse')return;
+    const b=wm.getBoundingClientRect();
+    px=(e.clientX-b.left)*W/b.width;py=(e.clientY-b.top)*H/b.height;kick();
+  });
+  wm.addEventListener('pointerleave',()=>{px=py=-1e4;kick();});
+})();
