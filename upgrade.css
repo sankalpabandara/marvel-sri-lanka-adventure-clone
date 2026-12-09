@@ -47,3 +47,17 @@ img.img-ready{opacity:1;transition:opacity .45s ease}
 .shot,.product>img,.org>div,.destination-card{background:#0f1726}
 @keyframes img-shimmer{to{background-position:-200% 0}}
 @media(prefers-reduced-motion:reduce){img.img-load{animation:none}img.img-ready{transition:none}}
+/* hero wordmark: figures always filled (no pointer-reveal needed) */
+.wordmark .wordmark-light{display:block!important;opacity:1!important;-webkit-mask-image:none!important;mask-image:none!important;transition:none}
+/* review cards: real Facebook gallery photo behind every review (fallback layer is also a real photo) */
+.review{position:relative;isolation:isolate;overflow:hidden;border-color:#ffffff26;
+  background:
+    linear-gradient(180deg,#080c1666 0%,#080c16b0 45%,#080c16e6 100%),
+    var(--bg) center 30%/cover no-repeat,
+    url("assets/reviews/r01.webp") center 30%/cover no-repeat,
+    #171e26;
+  transition:background-size .6s,transform .3s,border-color .3s,box-shadow .3s}
+.review blockquote{font-size:.92rem;color:#f1f5f9}
+.review .byline small{color:#cbd5e1}
+@media(hover:hover){.review:hover{border-color:var(--cyan)}}
+.review blockquote,.review .byline strong,.review .stars{text-shadow:0 1px 8px #000b}

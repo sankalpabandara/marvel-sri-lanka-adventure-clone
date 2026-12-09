@@ -107,7 +107,7 @@ main>.ref-section,.experiences{background:transparent}
 .cinema-link{display:inline-flex;gap:10px;margin-top:20px;color:#b7eaf2;font-size:.9rem;font-weight:600}
 main>.ref-trip{position:relative;isolation:isolate;display:grid;align-items:center;min-height:clamp(410px,36vw,660px);background:var(--page-night);padding-block:clamp(80px,8vw,140px)}
 .ref-trip::before{content:"";position:absolute;inset:0;z-index:-1;
- background:linear-gradient(to bottom,var(--page-night),transparent 24%,transparent 70%,var(--page-night)),linear-gradient(90deg,#0a111cf0 0%,#0a111cba 30%,#0a111c2e 70%),url("assets/trip-highlands.webp?v=3") center 53%/cover}
+ background:linear-gradient(to bottom,var(--page-night),transparent 24%,transparent 70%,var(--page-night)),linear-gradient(90deg,#0a111cf0 0%,#0a111cba 30%,#0a111c2e 70%),url("assets/trip-highlands.webp?v=4") center 53%/cover}
 .ref-trip p{max-width:47ch}.ref-trip h2{font-size:clamp(3rem,5vw,6rem)}
 @media(max-width:730px){
  .stats{padding:20px var(--gutter) 6px;gap:10px}.stats>div,.stats>div:nth-child(2n){padding:5px 0;gap:7px;justify-content:flex-start}

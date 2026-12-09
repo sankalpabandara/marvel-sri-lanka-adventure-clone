@@ -41,7 +41,7 @@ function makeCard(card,featured){
   link.className=featured?'panel':'tile';
   link.setAttribute('aria-label',card.name+' – '+card.place);
   link.style.setProperty('--pos',card.pos);
-  link.innerHTML='<span class="shot"><img alt="" draggable="false" src="assets/'+card.img+'.webp?v=3"></span><div class="card-info"><span class="activity-icon">'+icon(card.icon)+'</span><strong>'+card.name+'</strong><small>'+card.place+'</small><b class="visit">View adventure ↗</b></div>';
+  link.innerHTML='<span class="shot"><img alt="" draggable="false" src="assets/'+card.img+'.webp?v=4"></span><div class="card-info"><span class="activity-icon">'+icon(card.icon)+'</span><strong>'+card.name+'</strong><small>'+card.place+'</small><b class="visit">View adventure ↗</b></div>';
   if(!featured)link.querySelector('.visit').textContent='Booking details';
   return link;
 }
