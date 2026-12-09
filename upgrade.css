@@ -299,3 +299,7 @@ h2.hx::after{width:64px;transition:transform .9s cubic-bezier(.2,.8,.2,1) .45s,w
 }
 .wordmark .wordmark-fig.tch{transition:opacity .7s ease}
 @media(prefers-reduced-motion:reduce){.hero .film,.hero .film video,.hero .wordmark,.hero .feature-head,.hero.boot .panel{animation:none!important;translate:none!important}}
+@media(max-width:650px){
+ .mobile-dock{grid-template-columns:repeat(var(--dock-n,5),1fr)!important}
+ .mobile-dock .dock-pill{width:calc((100% - 16px)/var(--dock-n,5))!important}
+}
