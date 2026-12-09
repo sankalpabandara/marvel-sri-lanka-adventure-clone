@@ -1,7 +1,7 @@
 const site = "https://new.themarvelsrilanka.com/activities/";
 const adventures = [
   {name:"Waterfall Abseiling", place:"Bambarakanda Falls", slug:"abseiling", img:"abseil", icon:"rope", pos:"50% 40%"},
-  {name:"Rope Jumping", place:"Lakshapana Falls", slug:"rope-jumping", img:"jump", icon:"jump", pos:"50% 68%"},
+  {name:"Rope Jumping", place:"Lakshapana Falls", slug:"rope-jumping", img:"jump", icon:"jump", pos:"50% 55%"},
   {name:"Jet Ski Tours", place:"Bolgoda", slug:"jet-ski", img:"jet", icon:"jetski", pos:"50% 54%"},
   {name:"White Water Rafting", place:"Kitulgala", slug:"rafting", img:"raft", icon:"waves", pos:"55% 50%"},
   {name:"Kayaking", place:"Rathgama", slug:"kayaking", img:"kayak", icon:"paddle", pos:"46% 52%"},
@@ -41,7 +41,7 @@ function makeCard(card,featured){
   link.className=featured?'panel':'tile';
   link.setAttribute('aria-label',card.name+' – '+card.place);
   link.style.setProperty('--pos',card.pos);
-  link.innerHTML='<span class="shot"><img alt="" draggable="false" src="assets/'+card.img+'.webp?v=4"></span><div class="card-info"><span class="activity-icon">'+icon(card.icon)+'</span><strong>'+card.name+'</strong><small>'+card.place+'</small><b class="visit">View adventure ↗</b></div>';
+  link.innerHTML='<span class="shot"><img alt="" draggable="false" src="assets/'+card.img+'.webp?v=5"></span><div class="card-info"><span class="activity-icon">'+icon(card.icon)+'</span><strong>'+card.name+'</strong><small>'+card.place+'</small><b class="visit">View adventure ↗</b></div>';
   if(!featured)link.querySelector('.visit').textContent='Booking details';
   return link;
 }
