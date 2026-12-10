@@ -1,0 +1,17 @@
+/* Christmas / winter season (December only; loaded by the head loader) */
+.xmas-hat{position:absolute;z-index:3;left:88.6%;top:-9.5%;width:13.2%;pointer-events:none;transform:rotate(14deg);transform-origin:30% 90%;filter:drop-shadow(0 4px 6px #0006);animation:xmasHat 4.5s ease-in-out infinite}
+.xmas-hat svg{display:block;width:100%;height:auto;overflow:visible}
+@keyframes xmasHat{0%,100%{transform:rotate(14deg)}50%{transform:rotate(10deg) translateY(-1px)}}
+.xmas-snow{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:40}
+/* frosty winter wash on the hero + icy accents */
+html.xmas .hero::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:radial-gradient(120% 60% at 50% 100%,#cfe9ff44,transparent 60%),linear-gradient(#0a1c3a33,transparent 40%)}
+html.xmas .hero .cta{background:linear-gradient(135deg,#e23b3b,#a60f1f)!important;color:#fff!important;box-shadow:0 10px 26px -10px #e23b3b}
+html.xmas .hero .cta::after{color:#fff}
+html.xmas .hero-actions .cta{animation:btnIn .7s cubic-bezier(.2,.8,.2,1) both,xmasRing 2.8s ease-out 1.2s infinite}
+@keyframes xmasRing{0%{box-shadow:0 0 0 0 #e23b3b88}100%{box-shadow:0 0 0 16px #e23b3b00}}
+/* string of twinkling lights under the header */
+.xmas-lights{overflow:hidden;position:absolute;left:0;right:0;top:100%;height:14px;z-index:60;pointer-events:none;
+  background:radial-gradient(circle 4px at 11px 7px,var(--c) 0 3px,transparent 4px) 0 0/44px 14px repeat-x}
+.xmas-lights i{position:absolute;top:2px;width:8px;height:8px;border-radius:50%;animation:xmasTw 1.6s ease-in-out infinite}
+@keyframes xmasTw{0%,100%{opacity:1;filter:brightness(1.3)}50%{opacity:.35;filter:brightness(.8)}}
+@media(prefers-reduced-motion:reduce){.xmas-hat,.xmas-lights i,html.xmas .hero-actions .cta{animation:none!important}}
