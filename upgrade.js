@@ -279,8 +279,15 @@ b.addEventListener('pointermove',e=>{const r=b.getBoundingClientRect();b.style.s
     if(meta)meta.setAttribute('content',t==='light'?'#f3f6fa':'#080c16')};
   apply(root.getAttribute('data-theme')==='light'?'light':'dark');
   btn.addEventListener('click',()=>{const next=root.getAttribute('data-theme')==='light'?'dark':'light';
-    root.classList.add('theme-anim');apply(next);try{localStorage.setItem('theme',next)}catch(e){}
-    setTimeout(()=>root.classList.remove('theme-anim'),500)});
+    try{localStorage.setItem('theme',next)}catch(e){}
+    const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+    if(document.startViewTransition&&!calm){
+      const r=btn.getBoundingClientRect(),x=r.left+r.width/2,y=r.top+r.height/2,end=Math.hypot(Math.max(x,innerWidth-x),Math.max(y,innerHeight-y));
+      root.classList.add('vt');btn.classList.add('spin');
+      const vt=document.startViewTransition(()=>apply(next));
+      vt.ready.then(()=>root.animate({clipPath:['circle(0px at '+x+'px '+y+'px)','circle('+end+'px at '+x+'px '+y+'px)']},{duration:750,easing:'cubic-bezier(.3,.7,.2,1)',pseudoElement:'::view-transition-new(root)'})).catch(()=>{});
+      vt.finished.finally(()=>{root.classList.remove('vt');btn.classList.remove('spin')});
+    }else{root.classList.add('theme-anim');apply(next);setTimeout(()=>root.classList.remove('theme-anim'),500)}});
 })();
 // Netflix-style side arrows for the adventure rail
 (()=>{
