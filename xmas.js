@@ -2,7 +2,7 @@
 /* injected by the head loader as a dynamic script, so it can run before the body is parsed: wait for the DOM */
 function init(){
   var root=document.documentElement;root.classList.add('xmas');
-  var V='?v=9'; /* keep in step with the preload links in index.html and the mask URLs in xmas.css */
+  var V='?v=10'; /* keep in step with the preload links in index.html and the mask URLs in xmas.css */
   var rm=matchMedia('(prefers-reduced-motion: reduce)'),reduce=rm.matches;
   var hero=document.querySelector('.hero');
 
@@ -66,33 +66,70 @@ function init(){
   var fb=document.querySelector('.footer-base>span');
   if(fb&&!fb.querySelector('.xmas-greet')){var gr=document.createElement('span');gr.className='xmas-greet';gr.textContent='❄ Season’s greetings from all of us at The Marvel. See you on the next adventure.';fb.appendChild(gr);}
 
-  /* ---- light snowfall over the whole page: fixed full-viewport canvas, under the sticky header (z 1100),
-     never blocks clicks; pauses in hidden tabs; off with reduced motion ---- */
+  /* ---- snowfall over the whole page ----
+     One fixed full-viewport canvas (z-index 40: over content, under the sticky header at 1100; pointer-events:none).
+     Three depth layers (far/mid/near) with their own size, speed and opacity; each flake has its own sway.
+     Time-based motion at the display's frame rate (60fps where possible), soft pre-rendered sprites,
+     density from screen area, trimmed automatically on slow devices, thinner over reading-heavy blocks.
+     Pauses in hidden tabs; off with prefers-reduced-motion; only one instance ever runs. */
   if(reduce||document.querySelector('.xmas-snow'))return;
   var c=document.createElement('canvas');c.className='xmas-snow';c.setAttribute('aria-hidden','true');
+  var x=c.getContext('2d',{alpha:true});if(!x)return;
   document.body.appendChild(c);
-  var x=c.getContext('2d');if(!x)return;
-  var W=0,H=0,fl=[],run=false;
+  // soft round flake sprite, drawn once
+  var SP=document.createElement('canvas');SP.width=SP.height=32;
+  (function(){var g=SP.getContext('2d'),rg=g.createRadialGradient(16,16,0,16,16,16);rg.addColorStop(0,'rgba(255,255,255,1)');rg.addColorStop(.45,'rgba(255,255,255,.85)');rg.addColorStop(1,'rgba(255,255,255,0)');g.fillStyle=rg;g.fillRect(0,0,32,32);})();
+  // depth layers: radius (layout px), fall speed (px/s), opacity, share of the flakes, sway amplitude (px)
+  var LAYERS=[
+    {r:[.7,1.3],v:[38,62],a:[.25,.45],share:.45,sw:[6,14]},   // far
+    {r:[1.3,2.2],v:[70,105],a:[.45,.7],share:.35,sw:[10,22]},  // mid
+    {r:[2.2,3.4],v:[115,165],a:[.6,.9],share:.20,sw:[14,30]}   // near
+  ];
+  var rnd=function(m){return m[0]+Math.random()*(m[1]-m[0]);};
+  var W=0,H=0,dpr=1,fl=[],target=0,quality=1,run=false,last=0,zones=[],zt=0;
+  function spawn(f,top){var L=LAYERS[f.l];f.r=rnd(L.r);f.v=rnd(L.v);f.a=rnd(L.a);f.sw=rnd(L.sw);f.fq=.35+Math.random()*.6;f.ph=Math.random()*6.283;
+    f.bx=Math.random()*W;f.y=top?-f.r*2-Math.random()*H*.15:Math.random()*H;return f;}
+  function make(i){var u=Math.random(),l=u<LAYERS[0].share?0:u<LAYERS[0].share+LAYERS[1].share?1:2;return spawn({l:l},false);}
+  function density(){ // flakes per screen: ~1 per 14k screen px² (40..180; phones up to 80)
+    var z=window.pageZoom||1,n=Math.round(W*H*z*z/14000*quality);return Math.max(40,Math.min(W<700?80:180,n));}
   function size(){
-    // the canvas is sized in layout px (page zoom applies on top), so match the backing store to screen pixels
-    var z=window.pageZoom||1,dpr=Math.min((devicePixelRatio||1)*z,3);W=c.clientWidth||innerWidth;H=c.clientHeight||innerHeight;
-    c.width=Math.round(W*dpr);c.height=Math.round(H*dpr);x.setTransform(dpr,0,0,dpr,0,0);
-    var n=W<700?22:38;while(fl.length<n)fl.push({x:Math.random()*W,y:Math.random()*H,r:Math.random()*2.2+.8,s:Math.random()*.7+.35,p:Math.random()*6.28,a:Math.random()*.45+.35});fl.length=n;
+    var z=window.pageZoom||1,nw=c.clientWidth||innerWidth,nh=c.clientHeight||innerHeight;
+    dpr=Math.min((devicePixelRatio||1)*z,2.5);
+    if(W&&H){for(var i=0;i<fl.length;i++){fl[i].bx*=nw/W;fl[i].y*=nh/H;}} // keep flakes in place on resize
+    W=nw;H=nh;c.width=Math.round(W*dpr);c.height=Math.round(H*dpr);x.setTransform(dpr,0,0,dpr,0,0);
+    target=density();while(fl.length<target)fl.push(make());if(fl.length>target)fl.length=target;
+    measure();
   }
-  size();addEventListener('resize',size);
-  var last=0;
+  // reading-heavy blocks: snow is drawn fainter over them (and the near layer is skipped there)
+  var ZSEL='.review-window,.map-filter,.steps,.why,.products,.ref-footer,#community,.section-title,.cinema-header';
+  function measure(){zones=[];var z=window.pageZoom||1,els=document.querySelectorAll(ZSEL);
+    for(var i=0;i<els.length;i++){var r=els[i].getBoundingClientRect();if(r.width&&r.bottom>-50&&r.top<innerHeight+50)zones.push([r.left/z,r.top/z,r.right/z,r.bottom/z]);}}
+  addEventListener('scroll',function(){zt=0;},{passive:true}); // re-measure on the next frame after a scroll
+  function inZone(px,py){for(var i=0;i<zones.length;i++){var q=zones[i];if(px>q[0]&&px<q[2]&&py>q[1]&&py<q[3])return true;}return false;}
+  var slow=0,fast=0,wind=0,wt=0;
   function loop(t){
     if(document.hidden||reduce){run=false;x.clearRect(0,0,W,H);return;}
     requestAnimationFrame(loop);
-    if(t-last<33)return;last=t; // ~30fps is plenty for slow flakes
-    x.clearRect(0,0,W,H);x.fillStyle='#fff';
-    for(var i=0;i<fl.length;i++){var f=fl[i];f.y+=f.s;f.p+=.012;f.x+=Math.sin(f.p)*.35;
-      if(f.y>H+5){f.y=-5;f.x=Math.random()*W;}
-      x.globalAlpha=f.a;x.beginPath();x.arc(f.x,f.y,f.r,0,6.283);x.fill();}
+    var dt=last?Math.min((t-last)/1000,.05):0;last=t;
+    // adaptive density: sustained slow frames trim the flake count, sustained fast frames restore it
+    if(dt>.026){if(++slow>45){slow=0;fast=0;if(quality>.4){quality-=.15;target=density();fl.length=Math.min(fl.length,target);}}}
+    else if(dt&&dt<.018){if(++fast>240){fast=0;if(quality<1){quality=Math.min(1,quality+.1);target=density();while(fl.length<target)fl.push(spawn(make(),true));}}}
+    if((zt-=dt)<=0){zt=.5;measure();}
+    wt+=dt;wind=Math.sin(wt*.13)*10+Math.sin(wt*.041)*6; // slow, gentle gusts (px/s)
+    x.clearRect(0,0,W,H);
+    for(var i=0;i<fl.length;i++){var f=fl[i];
+      f.y+=f.v*dt;f.ph+=f.fq*dt;f.bx+=wind*dt*(.4+f.l*.3);
+      var px=f.bx+Math.sin(f.ph)*f.sw;
+      if(f.y-f.r>H){spawn(f,true);continue;}
+      if(px<-10){f.bx+=W+20;}else if(px>W+10){f.bx-=W+20;}
+      var al=f.a;if(zones.length&&inZone(px,f.y)){if(f.l===2)continue;al*=.35;}
+      var d=f.r*2.6;x.globalAlpha=al;x.drawImage(SP,px-d/2,f.y-d/2,d,d);}
   }
-  function start(){if(!run&&!document.hidden&&!reduce){run=true;requestAnimationFrame(loop);}}
+  function start(){if(!run&&!document.hidden&&!reduce){run=true;last=0;requestAnimationFrame(loop);}}
+  size();
+  var rz=0;addEventListener('resize',function(){if(!rz)rz=requestAnimationFrame(function(){rz=0;size();});});
   document.addEventListener('visibilitychange',start);
-  rm.addEventListener&&rm.addEventListener('change',function(e){if(!e.matches)start();});
+  rm.addEventListener&&rm.addEventListener('change',function(e){if(!e.matches)start();else x.clearRect(0,0,W,H);});
   start();
 }
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});else init();
