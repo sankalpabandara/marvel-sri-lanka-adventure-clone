@@ -695,3 +695,4 @@ html[data-theme=light] .upg .steps li:nth-child(2) p,html[data-theme=light] .upg
 /* small label pills removed everywhere */
 .ref-eyebrow,.upg .ref-eyebrow,html[data-theme=light] .ref-eyebrow,html:not([data-theme=light]) .ref-eyebrow,html[data-theme=light] .ref-trip .ref-eyebrow,.cinema .eyebrow{display:none!important}
 .eyebrow,.upg .eyebrow,.finder .eyebrow,html[data-theme=light] .eyebrow,html:not([data-theme=light]) .eyebrow,section [class*=eyebrow]{display:none!important}
+.hero-actions{justify-content:center!important;width:100%}.hero-actions .cta{margin-inline:auto}
