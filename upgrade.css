@@ -512,3 +512,86 @@ html[data-theme=light] .finder-map .map-count,html[data-theme=light] #map-filter
 @media(hover:none){.rail-wrap .rail-arrow{width:32px;height:72px}.rail-wrap .rail-arrow:not(:disabled){opacity:.9;pointer-events:auto}}
 html[data-theme=light] .rail-wrap::before{background:linear-gradient(90deg,#f3f6fa,transparent)}
 html[data-theme=light] .rail-wrap::after{background:linear-gradient(270deg,#f3f6fa,transparent)}
+
+/* ===== FROSTED GLASS (glassmorphism) — dark + light ===== */
+html{--g-bg:#ffffff12;--g-bg2:#ffffff08;--g-line:#ffffff2e;--g-hi:#ffffff40;--g-shadow:0 10px 34px -12px #000b;--g-blur:blur(16px) saturate(1.5)}
+html[data-theme=light]{--g-bg:#ffffff99;--g-bg2:#ffffff59;--g-line:#ffffffd9;--g-hi:#fff;--g-shadow:0 12px 34px -14px #1b3a5c4d;--g-blur:blur(16px) saturate(1.6)}
+/* colour field behind the glass */
+body{background:#080c16}
+body::before{content:"";position:fixed;inset:-10% -10% -10% -10%;z-index:-1;pointer-events:none;
+  background:radial-gradient(40vmax 40vmax at 8% 18%,#12b3d338,transparent 70%),radial-gradient(36vmax 36vmax at 92% 30%,#7c5cff2b,transparent 70%),radial-gradient(34vmax 34vmax at 70% 92%,#f5b94226,transparent 70%),radial-gradient(30vmax 30vmax at 12% 85%,#12b3d324,transparent 70%)}
+html[data-theme=light] body{background:#eaf1f8}
+html[data-theme=light] body::before{background:radial-gradient(40vmax 40vmax at 8% 18%,#22c8e66b,transparent 70%),radial-gradient(36vmax 36vmax at 92% 30%,#a99bff59,transparent 70%),radial-gradient(34vmax 34vmax at 70% 92%,#ffd48a73,transparent 70%),radial-gradient(30vmax 30vmax at 12% 85%,#7fdcf059,transparent 70%)}
+main,html[data-theme=light] main{background:transparent!important}
+main>.ref-section:not(.ref-trip),.experiences,.upg,.cinema,html[data-theme=light] .ref-section:not(.ref-trip),html[data-theme=light] .experiences,html[data-theme=light] .upg,html[data-theme=light] .cinema{background:transparent!important}
+.stats,html[data-theme=light] .stats{background:var(--g-bg2)!important}
+/* glass surfaces */
+.ref-header,.stats,.steps li,.why li,.upg .cert,.partner-card,.org,.product,.nav-dropdown>div,.nav-tools select,.theme-toggle,.footer-cols input,.dock-sheet,.review-nav button,.rail-controls button,.filters button,.gear-filters button,.more-places,.map-filter label{
+  background:linear-gradient(135deg,var(--g-bg),var(--g-bg2))!important;-webkit-backdrop-filter:var(--g-blur);backdrop-filter:var(--g-blur);border:1px solid var(--g-line)!important;box-shadow:var(--g-shadow),inset 0 1px 0 var(--g-hi)}
+.ref-header{border-width:0 0 1px!important;border-radius:0}
+.ref-header.scrolled{background:linear-gradient(135deg,var(--g-bg),var(--g-bg2))!important}
+.stats{border-width:1px 0!important}
+.steps li,.why li,.upg .cert,.partner-card,.product{border-radius:18px}
+.org{border-radius:14px;overflow:hidden}
+.orgs{background:transparent!important;border:0!important;gap:12px}
+.org>div{background:#ffffffeb!important}
+.org-group .org{border-radius:14px}
+.stats>div,.stats>div+div,.stats>div:nth-child(even),.stats>div:nth-child(-n+2){border-color:var(--g-line)!important}
+.product>img{background:#ffffffd9}
+.product-options{background:#12b3d333!important;backdrop-filter:none;border:1px solid #12b3d355}
+.product:hover .product-options{background:#12b3d3!important}
+/* nested glass shouldn't re-blur */
+.stats>div,.steps li *,.why li *{-webkit-backdrop-filter:none;backdrop-filter:none}
+/* footer */
+.ref-footer,html[data-theme=light] .ref-footer{background:linear-gradient(180deg,#ffffff10,#ffffff06)!important;-webkit-backdrop-filter:blur(18px) saturate(1.4);backdrop-filter:blur(18px) saturate(1.4);border-top:1px solid var(--g-line)!important}
+html[data-theme=light] .ref-footer{background:linear-gradient(180deg,#ffffffa6,#ffffff66)!important}
+/* hover lift glow */
+.steps li:hover,.why li:hover,.product:hover,.org:hover,.upg .cert:hover{border-color:#22c8e680!important;box-shadow:var(--g-shadow),0 0 0 1px #22c8e633,inset 0 1px 0 var(--g-hi)}
+/* light-theme text on glass */
+html[data-theme=light] .steps li,html[data-theme=light] .why li,html[data-theme=light] .upg .cert,html[data-theme=light] .partner-card,html[data-theme=light] .product,html[data-theme=light] .org{background:linear-gradient(135deg,#ffffffb3,#ffffff66)!important}
+html[data-theme=light] .ref-header,html[data-theme=light] .ref-header.scrolled{background:linear-gradient(135deg,#ffffffbf,#ffffff80)!important}
+html[data-theme=light] .stats{background:#ffffff59!important}
+/* mobile dock: stronger glass */
+@media(max-width:650px){.mobile-dock,.dock-sheet{-webkit-backdrop-filter:blur(22px) saturate(1.8);backdrop-filter:blur(22px) saturate(1.8)}}
+/* browsers without backdrop-filter get a solid fallback */
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
+ .ref-header,.stats,.steps li,.why li,.upg .cert,.partner-card,.org,.product{background:#101a28f2!important}
+ html[data-theme=light] .ref-header,html[data-theme=light] .stats,html[data-theme=light] .steps li,html[data-theme=light] .why li,html[data-theme=light] .upg .cert,html[data-theme=light] .partner-card,html[data-theme=light] .org,html[data-theme=light] .product{background:#fffffff2!important}}
+@media(prefers-reduced-transparency:reduce){.ref-header,.stats,.steps li,.why li,.upg .cert,.partner-card,.org,.product,.ref-footer{-webkit-backdrop-filter:none;backdrop-filter:none}}
+@media(min-width:651px){.dock-sheet{display:none!important}}
+
+/* ===== light theme: hero, collection bar, giveaway, trip banner go light too ===== */
+html[data-theme=light] .hero{background:#eaf1f8;color:#0f1b2d}
+html[data-theme=light] .film:after{background:linear-gradient(90deg,#f3f7fbf5 0%,#f3f7fbd9 38%,#f3f7fb66 100%),linear-gradient(0deg,#f3f7fbcc,transparent 70%)}
+html[data-theme=light] .film video{opacity:.55;filter:saturate(1.1)}
+html[data-theme=light] .hero .wordmark-base{content:url("assets/wordmark-dark.png")}
+html[data-theme=light] .hero .intro p{color:var(--lt-mute)}
+html[data-theme=light] .hero .watch-link{color:#0f1b2d;border-color:#9fb4c6;background:#ffffffb3;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+html[data-theme=light] .hero .watch-link:hover{background:#fff;border-color:#0a86a0}
+html[data-theme=light] .hero .watch-link i{color:#0a86a0}
+html[data-theme=light] .feature{background:#eaf1f8}
+html[data-theme=light] .feature-head{background:#ffffffc7;color:#0f1b2d;border-bottom:1px solid var(--lt-line);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+html[data-theme=light] .collection-marks i{background:#b6c4d3}
+html[data-theme=light] .collection-marks .active{background:#0a86a0}
+html[data-theme=light] .transport{background:#ffffffd9;border-color:#c5d1de}
+html[data-theme=light] .control{color:#0f1b2d}
+html[data-theme=light] .control+.control{border-left-color:#c5d1de}
+html[data-theme=light] .control:hover{background:#e1f3f8;color:#0a86a0}
+html[data-theme=light] .giveaway{background:linear-gradient(100deg,#fff3d6 0%,#ffffff 60%);border-right-color:#f5b94299}
+html[data-theme=light] .giveaway .ga-text{color:#0f1b2d}
+html[data-theme=light] .giveaway .ga-text b{color:#9a6200}
+html[data-theme=light] .giveaway .ga-x{background:#0f1b2d14;color:#0f1b2d}
+html[data-theme=light] .giveaway .ga-x:hover{background:#0f1b2d2b}
+html[data-theme=light] .panel:not(:last-child):after{background:#ffffffb3}
+/* trip banner */
+html[data-theme=light] .ref-trip::before{background:linear-gradient(to bottom,#f3f6fa,transparent 22%,transparent 72%,#f3f6fa),linear-gradient(90deg,#f3f7fbf2 0%,#f3f7fbc7 32%,#f3f7fb40 72%),url("assets/trip-highlands.webp?v=7") center 53%/cover}
+html[data-theme=light] .ref-trip,html[data-theme=light] .ref-trip h2,html[data-theme=light] .ref-trip h3{color:#0f1b2d}
+html[data-theme=light] .ref-trip p,html[data-theme=light] .ref-trip small,html[data-theme=light] .ref-trip li{color:var(--lt-mute)}
+html[data-theme=light] .ref-trip .ref-eyebrow,html[data-theme=light] .trip-features i{color:#0a86a0}
+html[data-theme=light] .ref-trip .watch-link,html[data-theme=light] .ref-trip a:not(.cta):not(.book){color:#0f1b2d}
+/* map shell + cinema play + reviews/dest stay photo-dark; map section chrome light */
+html[data-theme=light] #film-play{background:#ffffffd9;color:#0f1b2d;border-color:#9fb4c6}
+html[data-theme=light] .ref-trip .watch-link{color:#0f1b2d!important;border-color:#9fb4c6;background:#ffffffc7;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+html[data-theme=light] .ref-trip .watch-link:hover{background:#fff;border-color:#0a86a0}
+html[data-theme=light] .trip-features span{color:#0f1b2d}
+html[data-theme=light] .ref-trip small{color:#33455a}
