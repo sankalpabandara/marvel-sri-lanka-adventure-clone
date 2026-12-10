@@ -89,9 +89,10 @@ new ResizeObserver(syncAdventureControls).observe(grid);
 showActivityType('All');
 const destination=document.querySelector('#destination');
 const destinationCard=document.querySelector('#destination-card');
-for(const card of adventures)destination.add(new Option(card.place,card.slug));
+// options are keyed by index: two adventures share the "abseiling" slug
+adventures.forEach((card,i)=>destination.add(new Option(card.place,String(i))));
 function showDestination(){
-  const card=adventures.find(item=>item.slug===destination.value);
+  const card=adventures[Number(destination.value)]||adventures[0];
   destinationCard.href=site+card.slug;
   document.querySelector('#destination-photo').src='assets/'+card.img+'.webp';
   document.querySelector('#place-name').textContent=card.place;
@@ -162,7 +163,7 @@ function syncFilm(){
   else film.play().catch(()=>{ /* Browsers that restrict autoplay keep the poster. */ });
 }
 film.muted=true;film.defaultMuted=true;film.addEventListener('canplay',syncFilm);film.addEventListener('pause',()=>{if(heroVisible&&!document.hidden)setTimeout(syncFilm,200)});
-['pointerdown','touchstart','keydown','scroll'].forEach(ev=>addEventListener(ev,()=>{if(film.paused)syncFilm()},{passive:true,once:false}));
+['pointerdown','touchstart','keydown','scroll'].forEach(ev=>addEventListener(ev,()=>{if(film.paused&&heroVisible&&!document.hidden)syncFilm()},{passive:true}));
 document.querySelector('#next').onclick=advance;
 motion.addEventListener('change',syncFilm);
 document.addEventListener('pointerdown',e=>{

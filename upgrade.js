@@ -139,8 +139,8 @@ b.addEventListener('pointermove',e=>{const r=b.getBoundingClientRect();b.style.s
     el.addEventListener('pointermove',e=>{ev=e;if(!raf)raf=requestAnimationFrame(apply)});
     el.addEventListener('pointerleave',()=>{el.classList.remove('tilting');el.style.transform=''});
   };
-  const scan=()=>document.querySelectorAll(sel).forEach(init);
-  scan();new MutationObserver(scan).observe(document.body,{childList:true,subtree:true});
+  let queued=0;const scan=()=>{queued=0;document.querySelectorAll(sel).forEach(init)};
+  scan();new MutationObserver(()=>{if(!queued)queued=requestAnimationFrame(scan)}).observe(document.body,{childList:true,subtree:true});
 })();
 // giveaway alert: periodically takes over the collection bar
 (()=>{
@@ -234,7 +234,7 @@ b.addEventListener('pointermove',e=>{const r=b.getBoundingClientRect();b.style.s
   const sheet=document.createElement('div');sheet.className='dock-sheet';sheet.setAttribute('role','menu');
   sheet.innerHTML='<h4>About The Marvel</h4>'+[...src].map((a,i)=>'<a role="menuitem" style="--k:'+i+'" href="'+a.getAttribute('href')+'">'+a.textContent+'</a>').join('');
   document.body.appendChild(sheet);
-  const close=()=>{sheet.classList.remove('open');about.classList.remove('on');about.setAttribute('aria-expanded','false');if(prev!=null)dock.style.setProperty('--dock-i',prev);if(!hadActive)dock.classList.remove('has-active')};
+  const close=()=>{if(!sheet.classList.contains('open'))return;sheet.classList.remove('open');about.classList.remove('on');about.setAttribute('aria-expanded','false');if(prev!=null)dock.style.setProperty('--dock-i',prev);if(!hadActive)dock.classList.remove('has-active')};
   let prev=null,hadActive=false;
   about.setAttribute('aria-haspopup','true');about.setAttribute('aria-expanded','false');
   about.addEventListener('click',e=>{e.preventDefault();

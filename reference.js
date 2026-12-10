@@ -174,6 +174,7 @@
   try {
     const basemap=L.maplibreGL({style:'https://tiles.openfreemap.org/styles/dark',interactive:false,attributionControl:false}).addTo(map);
     const gl=basemap.getMaplibreMap();
+    gl.on('styleimagemissing',e=>{if(!gl.hasImage(e.id))gl.addImage(e.id,{width:1,height:1,data:new Uint8Array(4)});});
     gl.once('style.load',()=>{
       gl.setPaintProperty('background','background-color','#4b5863');
       gl.setPaintProperty('water','fill-color','#222931');
@@ -270,7 +271,7 @@
     for(const href of ['assets/leaflet/leaflet.css','assets/openmap/maplibre-gl.css']){const l=document.createElement('link');l.rel='stylesheet';l.href=href;document.head.appendChild(l);}
     const srcs=['assets/leaflet/leaflet.js','assets/openmap/maplibre-gl.js','assets/openmap/leaflet-maplibre-gl.js','assets/reference/coastlines.js'];
     let i=0;
-    const next=()=>{if(i>=srcs.length){initMap();return;}const sc=document.createElement('script');sc.src=srcs[i++];sc.onload=next;sc.onerror=next;document.head.appendChild(sc);};
+    const next=()=>{if(i>=srcs.length){if(window.L&&L.map)initMap();return;}const sc=document.createElement('script');sc.src=srcs[i++];sc.onload=next;sc.onerror=next;document.head.appendChild(sc);};
     next();
   }
   const mapAnchor=document.querySelector('#map-shell');

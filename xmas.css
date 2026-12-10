@@ -1,26 +1,34 @@
-/* Christmas / winter season (December only; loaded by the head loader) */
-.xmas-snow{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:40}
-html.xmas .hero::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:radial-gradient(120% 60% at 50% 100%,#cfe9ff44,transparent 60%),linear-gradient(#0a1c3a33,transparent 40%)}
+/* Christmas / winter season (December only, or ?xmas=1; loaded by the head loader in index.html) */
 
-/* Christmas logo: letters + detachable cap + pointer shine */
-@property --sx{syntax:'<percentage>';inherits:true;initial-value:50%}
-html.xmas .hero .wordmark{width:min(100%,560px)}
-html.xmas .hero .wordmark>.wordmark-base,html.xmas .hero .wordmark .wordmark-fig,html.xmas .hero .wordmark .wordmark-light{display:none!important}
-.wm-x{position:relative;width:100%;aspect-ratio:1620/810;line-height:0;--sx:50%;--sy:50%}
-html.xmas .wm-x img{position:absolute;inset:0;width:100%;height:100%;display:block;pointer-events:none}
-.wm-x .wm-cap{transform-origin:79% 46%;will-change:transform;filter:drop-shadow(0 6px 8px #0007)}
-.wm-shine{position:absolute;inset:0;pointer-events:none;
-  -webkit-mask:url(assets/wordmark-xmas-base.webp) center/100% 100% no-repeat;mask:url(assets/wordmark-xmas-base.webp) center/100% 100% no-repeat;
-  background:radial-gradient(ellipse 26% 52% at var(--sx) var(--sy),#c9fbff 0%,#22d6f0 38%,#22c8e600 100%);
+/* snow lives inside the hero, above the film but beneath the logo, Book Now and the adventure cards */
+.xmas-snow{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
+/* soft winter light over the film only (never over the logo, buttons or cards) */
+html.xmas .hero .film::before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:radial-gradient(120% 60% at 50% 100%,#cfe9ff2e,transparent 60%),linear-gradient(#0a1c3a33,transparent 40%)}
+
+/* Christmas logo: letters, cap, the L stem in front of the fur, pointer shine */
+html.xmas .hero .wordmark{width:min(100%,560px);aspect-ratio:1620/810}
+html.xmas .hero .wordmark .wordmark-fig,html.xmas .hero .wordmark .wordmark-light{display:none!important}
+/* the original artwork keeps the logo's accessible name and reserves its box: no layout shift when xmas.js adds the layers */
+html.xmas .hero .wordmark>.wordmark-base{display:block!important;position:absolute;inset:0;width:100%;height:100%;opacity:0;pointer-events:none}
+.wm-x{position:relative;width:100%;aspect-ratio:1620/810;line-height:0;contain:layout}
+html.xmas .wm-x img{position:absolute;inset:0;width:100%;height:100%;display:block;pointer-events:none;user-select:none;-webkit-user-drag:none}
+.wm-x .wm-base{z-index:0}
+.wm-x .wm-cap{z-index:2;transform-origin:79% 46%;will-change:transform;backface-visibility:hidden;filter:drop-shadow(0 6px 8px #0007)}
+.wm-x .wm-front{z-index:3}
+.wm-shine{position:absolute;inset:0;z-index:1;pointer-events:none;overflow:hidden;
+  -webkit-mask:url(assets/wordmark-xmas-base.webp?v=8) 0 0/100% 100% no-repeat;mask:url(assets/wordmark-xmas-base.webp?v=8) 0 0/100% 100% no-repeat;
   mix-blend-mode:screen;opacity:0;transition:opacity .35s}
+.wm-shine.wm-shine-front{z-index:4;-webkit-mask-image:url(assets/wordmark-xmas-front.webp?v=8);mask-image:url(assets/wordmark-xmas-front.webp?v=8)}
+/* the glow is moved with transform only (no repaint per frame) */
+.wm-shine>i{position:absolute;left:0;top:0;width:52%;height:104%;will-change:transform;
+  background:radial-gradient(closest-side,#c9fbff 0%,#22d6f0 38%,#22c8e600 100%);transform:translate(-100%,0)}
 .wm-x.lit .wm-shine{opacity:1}
-.wm-x.auto .wm-shine{opacity:.85;animation:wmSweep 5.5s ease-in-out infinite alternate}
-@keyframes wmSweep{from{--sx:4%;--sy:55%}to{--sx:96%;--sy:45%}}
-@media(prefers-reduced-motion:reduce){.wm-x.auto .wm-shine{animation:none}}
-/* reserve the final logo height immediately (no layout shift when xmas.js adds the logo) */
-html.xmas .hero .wordmark{aspect-ratio:1620/810}
-html.xmas .hero .wordmark>.wordmark-base{display:block!important;position:absolute;inset:0;opacity:0;pointer-events:none}
-.wm-x .wm-cap{z-index:2}.wm-x .wm-shine{z-index:1}
+/* touch screens: a slow automatic sweep (sx 4%..96%, sy 55%..45% of the logo, in the glow's own units) */
+.wm-x.auto .wm-shine{opacity:.85}
+.wm-x.auto .wm-shine>i{animation:wmSweep 5.5s ease-in-out infinite alternate}
+@keyframes wmSweep{from{transform:translate(-42.31%,2.88%)}to{transform:translate(134.62%,-6.73%)}}
+@media(prefers-reduced-motion:reduce){.wm-x.auto .wm-shine>i{animation:none;transform:translate(46.15%,-1.92%)}}
+
 /* festive touches (static, cheap) */
 html.xmas h2.hx::after{background:linear-gradient(90deg,#9fdcff,#ffffff,#7fb2ff)}
 .xmas-greet{display:block;margin-top:6px;color:#cfe6ff;font-size:.9em}
