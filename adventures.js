@@ -41,8 +41,8 @@ function makeCard(card,featured){
   link.className=featured?'panel':'tile';
   // accessible name comes from the visible card text
   link.style.setProperty('--pos',card.pos);
-  link.innerHTML='<span class="shot"><img alt="" draggable="false" src="assets/'+card.img+'.webp?v=7"></span><div class="card-info"><span class="activity-icon">'+icon(card.icon)+'</span><strong>'+card.name+'</strong><small>'+card.place+'</small><b class="visit">View adventure ↗</b></div>';
-  if(!featured)link.querySelector('.visit').textContent='Booking details';
+  link.innerHTML='<span class="shot"><img alt="" draggable="false" src="assets/'+card.img+'.webp?v=7"></span><div class="card-info"><span class="activity-icon">'+icon(card.icon)+'</span><strong>'+card.name+'</strong><small>'+card.place+'</small><b class="visit">View adventure</b></div>';
+  if(!featured)link.querySelector('.visit').textContent='Dates and booking';
   return link;
 }
 groups.forEach((g,i)=>{
@@ -69,12 +69,14 @@ function syncAdventureControls(){
 function showActivityType(name){
   grid.replaceChildren(...activityTypes.get(name).map(card=>makeCard(card,false)));
   grid.scrollTo({left:0,behavior:'instant'});
-  for(const button of filters.children)button.setAttribute('aria-pressed',String(button.textContent===name));
+  for(const button of filters.querySelectorAll('button'))button.setAttribute('aria-pressed',String(button.dataset.name===name));
   syncAdventureControls();
 }
-for(const name of activityTypes.keys()){
+function countLabel(n,noun){return '<span class="count"><span class="sr-only"> (</span>'+n+'<span class="sr-only"> '+noun+(n===1?'':'s')+')</span></span>';}
+for(const [name,list] of activityTypes){
   const button=document.createElement('button');
-  button.textContent=name;
+  button.type='button';button.dataset.name=name;
+  button.innerHTML='<span class="label">'+name+'</span>'+countLabel(list.length,'adventure');
   button.onclick=()=>showActivityType(name);
   filters.append(button);
 }
@@ -221,9 +223,15 @@ schedule();
 const phoneLayout = matchMedia('(max-width: 650px)');
 const gearFilters = document.querySelector('.gear-filters');
 const products = document.querySelectorAll('#gear .product');
+for (const button of gearFilters.querySelectorAll('button')) {
+  const name = button.textContent.trim();
+  const n = name === 'All gear' ? products.length : [...products].filter(p => p.querySelector('small').textContent === name).length;
+  button.dataset.name = name;
+  button.innerHTML = '<span class="label">' + name + '</span>' + countLabel(n, 'item');
+}
 function filterGear(category) {
-  for (const button of gearFilters.children) {
-    button.setAttribute('aria-pressed', String(button.textContent === category));
+  for (const button of gearFilters.querySelectorAll('button')) {
+    button.setAttribute('aria-pressed', String(button.dataset.name === category));
   }
   for (const product of products) {
     product.hidden = category !== 'All gear' && product.querySelector('small').textContent !== category;
@@ -231,16 +239,6 @@ function filterGear(category) {
 }
 gearFilters.addEventListener('click', event => {
   const button = event.target.closest('button');
-  if (button) filterGear(button.textContent);
+  if (button) filterGear(button.dataset.name);
 });
 phoneLayout.addEventListener('change', () => filterGear('All gear'));
-
-const dockLinks = document.querySelectorAll('.mobile-dock a[href^="#"]');
-const dockObserver = new IntersectionObserver(entries => {
-  for (const entry of entries) {
-    const link = Array.from(dockLinks).find(item => item.hash === '#' + entry.target.id);
-    if (entry.isIntersecting) link.setAttribute('aria-current', 'location');
-    else link.removeAttribute('aria-current');
-  }
-}, { rootMargin: '-15% 0px -35% 0px' });
-for (const link of dockLinks) dockObserver.observe(document.querySelector(link.hash));

@@ -32,11 +32,15 @@
   const narrow=matchMedia('(max-width:730px)');
   const reducedMotion=matchMedia('(prefers-reduced-motion: reduce)');
 
+  const glyph={
+    play:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/></svg>',
+    pause:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.5 5.5h3v13h-3zM13.5 5.5h3v13h-3z" fill="currentColor"/></svg>'
+  };
   function autoBrowse(region,button,label,delay,advance){
     let paused=reducedMotion.matches, visible=false, over=false, timer;
     function schedule(){
       clearTimeout(timer);
-      button.textContent=paused?'▷':'Ⅱ';
+      button.innerHTML=paused?glyph.play:glyph.pause;
       button.setAttribute('aria-label',(paused?'Play ':'Pause ')+label);
       button.title=button.getAttribute('aria-label');
       if(!paused && visible && !over && !document.hidden && (!region.contains(document.activeElement)||document.activeElement===button)){
@@ -92,45 +96,37 @@
   autoBrowse(reviewWindow,document.querySelector('#review-play'),'automatic reviews',4800,()=>moveReviews(1));
   updateReviews();
 
-  for(const row of document.querySelectorAll('.orgs')){
-    const section=row.closest('section');
-    const heading=section.querySelector('h2').textContent;
-    const destination=section.querySelector('.intro-foot a').href;
-    const group=document.createElement('div');
-    group.className='org-group';
-    for(const card of [...row.children]){
+  for(const row of document.querySelectorAll('.orgs[data-href]')){
+    for(const item of row.children){
       const link=document.createElement('a');
-      link.className='org';link.href=destination;
-      link.setAttribute('aria-label',card.querySelector('strong').textContent+' — '+heading);
-      link.append(...card.childNodes);
-      group.append(link);
+      link.href=row.dataset.href;
+      link.append(...item.childNodes);
+      item.append(link);
     }
-    const belt=document.createElement('div');
-    belt.className='org-belt';
-    const duplicate=group.cloneNode(true);
-    duplicate.setAttribute('aria-hidden','true');
-    duplicate.querySelectorAll('a').forEach(link=>link.tabIndex=-1);
-    belt.append(group,duplicate);
-    row.replaceChildren(belt);
-    const button=document.createElement('button');
-    button.className='strip-toggle';
-    let paused=reducedMotion.matches;
-    function sync(){
-      row.classList.toggle('strip-paused',paused);
-      button.textContent=paused?'▷':'Ⅱ';
-      button.setAttribute('aria-label',(paused?'Play ':'Pause ')+heading.toLowerCase());
-      button.title=button.getAttribute('aria-label');
-    }
-    button.onclick=()=>{paused=!paused;sync();};
-    reducedMotion.addEventListener('change',()=>{paused=reducedMotion.matches;sync();});
-    section.querySelector('.intro-foot').append(button);
-    group.addEventListener('focusin',()=>{
-      row.classList.add('strip-keyboard');
-      requestAnimationFrame(()=>document.activeElement?.scrollIntoView({block:'nearest',inline:'nearest'}));
-    });
-    group.addEventListener('focusout',e=>{if(!group.contains(e.relatedTarget)){row.classList.remove('strip-keyboard');row.scrollLeft=0;}});
-    sync();
   }
+
+  /* long reviews are clamped; a button shows the full text (the review itself is never edited) */
+  for(const review of cards){
+    const quote=review.querySelector('blockquote');
+    const more=document.createElement('button');
+    more.type='button';more.className='review-more';more.hidden=true;
+    more.textContent='Read the full review';more.setAttribute('aria-expanded','false');
+    quote.after(more);
+    more.addEventListener('click',()=>{
+      const open=review.classList.toggle('open');
+      more.setAttribute('aria-expanded',String(open));
+      more.textContent=open?'Show less':'Read the full review';
+    });
+  }
+  function markLongReviews(){
+    for(const review of cards){
+      if(review.classList.contains('open'))continue;
+      const quote=review.querySelector('blockquote');
+      review.querySelector('.review-more').hidden=quote.scrollHeight<=quote.clientHeight+2;
+    }
+  }
+  new ResizeObserver(markLongReviews).observe(reviewRow);
+  document.fonts?.ready.then(markLongReviews);
 
   const phone=document.querySelector('#community input[type=tel]');
   phone.addEventListener('input',()=>phone.setCustomValidity(phone.value.replace(/\D/g,'').length<10?'Enter a phone number with at least 10 digits.':''));
@@ -241,6 +237,7 @@
   document.querySelector('#map-plus').onclick=()=>map.zoomIn();
   document.querySelector('#map-minus').onclick=()=>map.zoomOut();
   document.querySelector('#map-reset').onclick=()=>{chosen='';search.value='';draw();fitIsland();};
+  document.querySelector('#map-clear').onclick=()=>{chosen='';search.value='';draw();fitIsland();search.focus();};
   const expand=document.querySelector('#map-expand');
   function expandMap(open){
     shell.classList.toggle('map-max',open);document.body.classList.toggle('map-open',open);
@@ -271,8 +268,13 @@
     for(const href of ['assets/leaflet/leaflet.css','assets/openmap/maplibre-gl.css']){const l=document.createElement('link');l.rel='stylesheet';l.href=href;document.head.appendChild(l);}
     const srcs=['assets/leaflet/leaflet.js','assets/openmap/maplibre-gl.js','assets/openmap/leaflet-maplibre-gl.js','assets/reference/coastlines.js'];
     let i=0;
-    const next=()=>{if(i>=srcs.length){if(window.L&&L.map)initMap();return;}const sc=document.createElement('script');sc.src=srcs[i++];sc.onload=next;sc.onerror=next;document.head.appendChild(sc);};
+    const next=()=>{if(i>=srcs.length){if(window.L&&L.map)initMap();else mapFailed();return;}const sc=document.createElement('script');sc.src=srcs[i++];sc.onload=next;sc.onerror=next;document.head.appendChild(sc);};
     next();
+  }
+  function mapFailed(){
+    const note=document.createElement('p');note.className='map-fail';
+    note.innerHTML='The map could not load on this connection. You can still <a href="https://new.themarvelsrilanka.com/activities">browse every activity</a> or pick a place below.';
+    document.querySelector('#island-map').append(note);
   }
   const mapAnchor=document.querySelector('#map-shell');
   if('IntersectionObserver' in window){new IntersectionObserver((e,o)=>{if(e.some(x=>x.isIntersecting)){o.disconnect();loadMap();}},{rootMargin:'120px 0px'}).observe(mapAnchor);}else{loadMap();}
