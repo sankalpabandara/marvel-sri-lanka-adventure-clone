@@ -302,3 +302,37 @@ b.addEventListener('pointermove',e=>{const r=b.getBoundingClientRect();b.style.s
     prev.disabled=!p;next.disabled=!n;wrap.classList.toggle('can-prev',p);wrap.classList.toggle('can-next',n)};
   grid.addEventListener('scroll',sync,{passive:true});new ResizeObserver(sync).observe(grid);new MutationObserver(()=>requestAnimationFrame(sync)).observe(grid,{childList:true});sync();
 })();
+// Partners / Certified institutions: Netflix-style auto-sliding loop with side arrows + pause option
+addEventListener('DOMContentLoaded',()=>{
+  const STEP_MS=3600,calm=matchMedia('(prefers-reduced-motion:reduce)');
+  document.querySelectorAll('.orgs').forEach(row=>{
+    const belt=row.querySelector('.org-belt');const groups=belt&&belt.querySelectorAll('.org-group');
+    if(!belt||!groups||groups.length<2)return;
+    row.classList.add('nf');
+    const wrap=document.createElement('div');wrap.className='rail-wrap nf-wrap';row.parentNode.insertBefore(wrap,row);wrap.appendChild(row);
+    const chev=d=>'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="'+d+'"/></svg>';
+    const mk=(cls,label,d)=>{const b=document.createElement('button');b.type='button';b.className='rail-arrow '+cls;b.setAttribute('aria-label',label);b.innerHTML=chev(d);return b};
+    const prev=mk('prev','Previous','M15 4l-8 8 8 8'),next=mk('next','Next','M9 4l8 8-8 8');
+    const bar=document.createElement('div');bar.className='nf-progress';bar.setAttribute('aria-hidden','true');bar.innerHTML='<i></i>';
+    wrap.append(prev,next,bar);wrap.style.setProperty('--nf-ms',STEP_MS+'ms');
+    const first=()=>groups[0],card=()=>row.querySelector('.org'),
+      stepW=()=>{const c=card();return c.offsetWidth+parseFloat(getComputedStyle(c).marginRight||0)},
+      loopW=()=>first().scrollWidth;
+    const jump=v=>{row.style.scrollBehavior='auto';row.scrollLeft=v;row.style.scrollBehavior=''};
+    const go=dir=>{if(dir<0&&row.scrollLeft<=2)jump(loopW());requestAnimationFrame(()=>row.scrollBy({left:dir*stepW(),behavior:calm.matches?'auto':'smooth'}))};
+    row.addEventListener('scroll',()=>{if(row.scrollLeft>=loopW()-1)jump(row.scrollLeft-loopW())},{passive:true});
+    prev.onclick=()=>{go(-1);restart()};next.onclick=()=>{go(1);restart()};
+    let t=null,hover=false,vis=true;
+    const paused=()=>row.classList.contains('strip-paused')||calm.matches;
+    const active=()=>!paused()&&!hover&&vis&&!document.hidden&&!row.classList.contains('strip-keyboard');
+    const sync=()=>wrap.classList.toggle('playing',active());
+    const tick=()=>{if(active())go(1)};
+    const restart=()=>{clearInterval(t);t=setInterval(tick,STEP_MS);sync()};
+    wrap.addEventListener('mouseenter',()=>{hover=true;sync()});wrap.addEventListener('mouseleave',()=>{hover=false;restart()});
+    wrap.addEventListener('touchstart',()=>{hover=true;sync()},{passive:true});wrap.addEventListener('touchend',()=>{setTimeout(()=>{hover=false;restart()},2500)},{passive:true});
+    new IntersectionObserver(e=>{vis=e[0].isIntersecting;sync()}).observe(wrap);
+    document.addEventListener('visibilitychange',sync);
+    new MutationObserver(sync).observe(row,{attributes:true,attributeFilter:['class']});
+    restart();
+  });
+});
