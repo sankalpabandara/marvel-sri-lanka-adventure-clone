@@ -1,14 +1,22 @@
 /* Christmas / winter season (December only; loaded by the head loader) */
 .xmas-snow{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:40}
-/* frosty winter wash on the hero + icy accents */
 html.xmas .hero::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:radial-gradient(120% 60% at 50% 100%,#cfe9ff44,transparent 60%),linear-gradient(#0a1c3a33,transparent 40%)}
-html.xmas .hero .cta{background:linear-gradient(135deg,#e23b3b,#a60f1f)!important;color:#fff!important;box-shadow:0 10px 26px -10px #e23b3b}
-html.xmas .hero .cta::after{color:#fff}
-html.xmas .hero-actions .cta{animation:btnIn .7s cubic-bezier(.2,.8,.2,1) both,xmasRing 2.8s ease-out 1.2s infinite}
-@keyframes xmasRing{0%{box-shadow:0 0 0 0 #e23b3b88}100%{box-shadow:0 0 0 16px #e23b3b00}}
-@media(prefers-reduced-motion:reduce){html.xmas .hero-actions .cta{animation:none!important}}
 
-/* Christmas logo with hat replaces the hero wordmark */
+/* Christmas logo: letters + detachable cap + pointer shine */
+@property --sx{syntax:'<percentage>';inherits:true;initial-value:50%}
 html.xmas .hero .wordmark{width:min(100%,560px)}
-html.xmas .hero .wordmark-base{content:url(assets/wordmark-xmas.webp)}
-html.xmas .hero .wordmark .wordmark-fig,html.xmas .hero .wordmark .wordmark-light{display:none!important}
+html.xmas .hero .wordmark>.wordmark-base,html.xmas .hero .wordmark .wordmark-fig,html.xmas .hero .wordmark .wordmark-light{display:none!important}
+.wm-x{position:relative;width:100%;aspect-ratio:1620/810;line-height:0;--sx:50%;--sy:50%}
+html.xmas .wm-x img{position:absolute;inset:0;width:100%;height:100%;display:block;pointer-events:none}
+.wm-x .wm-base{clip-path:url(#xmBase)}
+.wm-x .wm-cap{clip-path:url(#xmCap);transform-origin:79% 46%;will-change:transform;filter:drop-shadow(0 6px 8px #0007)}
+.wm-fill{position:absolute;left:76.67%;top:32.96%;width:5%;height:16%;background:#fbfbfb}
+.wm-shine{position:absolute;inset:0;pointer-events:none;clip-path:url(#xmBase);
+  -webkit-mask:url(assets/wordmark-xmas.webp) center/100% 100% no-repeat;mask:url(assets/wordmark-xmas.webp) center/100% 100% no-repeat;
+  background:radial-gradient(ellipse 26% 52% at var(--sx) var(--sy),#c9fbff 0%,#22d6f0 38%,#22c8e600 100%);
+  mix-blend-mode:screen;opacity:0;transition:opacity .35s}
+.wm-x.lit .wm-shine{opacity:1}
+.wm-x.auto .wm-shine{opacity:.85;animation:wmSweep 5.5s ease-in-out infinite alternate}
+@keyframes wmSweep{from{--sx:4%;--sy:55%}to{--sx:96%;--sy:45%}}
+.wm-defs{position:absolute;width:0;height:0;overflow:hidden}
+@media(prefers-reduced-motion:reduce){.wm-x.auto .wm-shine{animation:none}}
