@@ -135,6 +135,7 @@
   const phone=document.querySelector('#community input[type=tel]');
   phone.addEventListener('input',()=>phone.setCustomValidity(phone.value.replace(/\D/g,'').length<10?'Enter a phone number with at least 10 digits.':''));
 
+  function initMap(){
   const offers=[
     {name:"Sri Lanka’s Highest Waterfall Rope Jump",slug:'rope-jumping',location:0},
     {name:'Waterfall Abseiling in Sri Lanka',slug:'abseiling',location:0},
@@ -261,4 +262,17 @@
   shell.addEventListener('pointerdown',event=>{if(!event.target.closest('#map-tour'))stopTour();});
   shell.addEventListener('keydown',event=>{if(event.target.id!=='map-tour'&&event.key!=='Tab')stopTour();});
   draw();
+  }
+  // Map libraries (~1.2 MB) load only when the map section is about to scroll into view
+  let mapStarted=false;
+  function loadMap(){
+    if(mapStarted)return;mapStarted=true;
+    for(const href of ['assets/leaflet/leaflet.css','assets/openmap/maplibre-gl.css']){const l=document.createElement('link');l.rel='stylesheet';l.href=href;document.head.appendChild(l);}
+    const srcs=['assets/leaflet/leaflet.js','assets/openmap/maplibre-gl.js','assets/openmap/leaflet-maplibre-gl.js','assets/reference/coastlines.js'];
+    let i=0;
+    const next=()=>{if(i>=srcs.length){initMap();return;}const sc=document.createElement('script');sc.src=srcs[i++];sc.onload=next;sc.onerror=next;document.head.appendChild(sc);};
+    next();
+  }
+  const mapAnchor=document.querySelector('#map-shell');
+  if('IntersectionObserver' in window){new IntersectionObserver((e,o)=>{if(e.some(x=>x.isIntersecting)){o.disconnect();loadMap();}},{rootMargin:'120px 0px'}).observe(mapAnchor);}else{loadMap();}
 })();

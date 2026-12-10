@@ -691,3 +691,7 @@ html[data-theme=light] .ref-footer .brand img{content:url("assets/logo.png")}
 html[data-theme=light] .rail-wrap::before{background:linear-gradient(90deg,#eef3f9,transparent)}
 html[data-theme=light] .upg .steps li:nth-child(2) h3,html[data-theme=light] .upg .why li:nth-child(3) h3{color:#fff!important}
 html[data-theme=light] .upg .steps li:nth-child(2) p,html[data-theme=light] .upg .why li:nth-child(3) p{color:#b9c9da!important}
+
+/* small label pills removed everywhere */
+.ref-eyebrow,.upg .ref-eyebrow,html[data-theme=light] .ref-eyebrow,html:not([data-theme=light]) .ref-eyebrow,html[data-theme=light] .ref-trip .ref-eyebrow,.cinema .eyebrow{display:none!important}
+.eyebrow,.upg .eyebrow,.finder .eyebrow,html[data-theme=light] .eyebrow,html:not([data-theme=light]) .eyebrow,section [class*=eyebrow]{display:none!important}
