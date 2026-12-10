@@ -634,3 +634,8 @@ html[data-theme=light] .nf-wrap .nf-progress{background:#0f1b2d1a}
 html[data-theme=light] .rail-wrap.nf-wrap::before{background:linear-gradient(90deg,#eef3f9,transparent)}
 html[data-theme=light] .rail-wrap.nf-wrap::after{background:linear-gradient(270deg,#eef3f9,transparent)}
 @media(prefers-reduced-motion:reduce){.nf-wrap .nf-progress{display:none}}
+/* Google reviews: Netflix-style side arrows (auto-slide already on) */
+.rail-wrap.rv-wrap .rail-arrow{height:120px;opacity:0}
+.rail-wrap.rv-wrap:hover .rail-arrow,.rail-wrap.rv-wrap:focus-within .rail-arrow{opacity:1;pointer-events:auto}
+.rail-wrap.rv-wrap .rail-arrow.prev{left:-1px}.rail-wrap.rv-wrap .rail-arrow.next{right:-1px}
+@media(hover:none){.rail-wrap.rv-wrap .rail-arrow{opacity:.9;pointer-events:auto;height:84px;width:30px}}

@@ -336,3 +336,12 @@ addEventListener('DOMContentLoaded',()=>{
     restart();
   });
 });
+// Google reviews: side arrows wired to the existing prev/next (auto-slide lives in reference.js)
+addEventListener('DOMContentLoaded',()=>{
+  const win=document.querySelector('.review-window'),p=document.getElementById('review-prev'),n=document.getElementById('review-next');
+  if(!win||!p||!n)return;
+  const wrap=document.createElement('div');wrap.className='rail-wrap rv-wrap';win.parentNode.insertBefore(wrap,win);wrap.appendChild(win);
+  const chev=d=>'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="'+d+'"/></svg>';
+  const mk=(cls,label,d,src)=>{const b=document.createElement('button');b.type='button';b.className='rail-arrow '+cls;b.setAttribute('aria-label',label);b.innerHTML=chev(d);b.onclick=()=>{src.click();b.blur()};return b};
+  wrap.append(mk('prev','Previous reviews','M15 4l-8 8 8 8',p),mk('next','Next reviews','M9 4l8 8-8 8',n));
+});

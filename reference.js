@@ -89,7 +89,7 @@
   document.querySelector('#review-prev').onclick=()=>moveReviews(-1);
   document.querySelector('#review-next').onclick=()=>moveReviews(1);
   narrow.addEventListener('change',updateReviews);
-  autoBrowse(reviewWindow,document.querySelector('#review-play'),'automatic reviews',6500,()=>moveReviews(1));
+  autoBrowse(reviewWindow,document.querySelector('#review-play'),'automatic reviews',4800,()=>moveReviews(1));
   updateReviews();
 
   for(const row of document.querySelectorAll('.orgs')){
