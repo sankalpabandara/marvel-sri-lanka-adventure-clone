@@ -75,7 +75,7 @@
   async function moveReviews(direction){
     if(sliding)return;
     sliding=true;
-    const step=reviewRow.firstElementChild.getBoundingClientRect().width+parseFloat(getComputedStyle(reviewRow).gap);
+    const step=reviewRow.firstElementChild.getBoundingClientRect().width/(window.pageZoom||1)+parseFloat(getComputedStyle(reviewRow).gap);
     if(direction<0)reviewRow.prepend(reviewRow.lastElementChild);
     if(!reducedMotion.matches){
       const frames=direction>0?['0px',-step+'px']:[-step+'px','0px'];
@@ -172,7 +172,7 @@
   map.attributionControl.addAttribution('<a href="https://openfreemap.org">OpenFreeMap</a> · <a href="https://openmaptiles.org">OpenMapTiles</a> · © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>');
   // The bundled coastline keeps locations usable while vector tiles load, including offline.
   try {
-    const basemap=L.maplibreGL({style:'https://tiles.openfreemap.org/styles/dark',interactive:false,attributionControl:false}).addTo(map);
+    const basemap=L.maplibreGL({style:'https://tiles.openfreemap.org/styles/dark',interactive:false,attributionControl:false,pixelRatio:Math.min((devicePixelRatio||1)*(window.pageZoom||1),3)}).addTo(map);
     const gl=basemap.getMaplibreMap();
     gl.on('styleimagemissing',e=>{if(!gl.hasImage(e.id))gl.addImage(e.id,{width:1,height:1,data:new Uint8Array(4)});});
     gl.once('style.load',()=>{

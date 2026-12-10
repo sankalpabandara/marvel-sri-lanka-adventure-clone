@@ -94,7 +94,7 @@
 (()=>{
   const cart=document.querySelector('.cart-link'),si=document.querySelector('.nav-tools .signin'),cur=document.getElementById('currency');
   if(cur)cur.addEventListener('change',()=>{cur.classList.remove('pop');void cur.offsetWidth;cur.classList.add('pop');});
-  if(si)si.addEventListener('pointermove',e=>{const b=si.getBoundingClientRect();si.style.setProperty('--mx',(e.clientX-b.left)+'px')});
+  if(si)si.addEventListener('pointermove',e=>{const b=si.getBoundingClientRect();si.style.setProperty('--mx',(e.clientX-b.left)/(window.pageZoom||1)+'px')});
   if(!cart||!matchMedia('(hover:hover) and (pointer:fine)').matches)return;
   let v=0,t=0,raf=0;
   const loop=()=>{v+=(t-v)*(t>v?.25:.1);if(Math.abs(t-v)<.01)v=t;cart.style.setProperty('--f',v.toFixed(3));raf=v!==t?requestAnimationFrame(loop):0};
@@ -106,7 +106,7 @@
 })();
 // hero primary button: pointer-following glow
 (()=>{const b=document.querySelector('.hero-actions .cta');if(!b)return;
-b.addEventListener('pointermove',e=>{const r=b.getBoundingClientRect();b.style.setProperty('--mx',(e.clientX-r.left)+'px');b.style.setProperty('--my',(e.clientY-r.top)+'px')})})();
+b.addEventListener('pointermove',e=>{const r=b.getBoundingClientRect();const z=(window.pageZoom||1);b.style.setProperty('--mx',(e.clientX-r.left)/z+'px');b.style.setProperty('--my',(e.clientY-r.top)/z+'px')})})();
 // section headings: word-by-word rise, underline draw
 (()=>{
   const hs=[...document.querySelectorAll('main h2,section h2')].filter(h=>!h.closest('header,footer,nav')&&h.textContent.trim());
@@ -150,7 +150,7 @@ b.addEventListener('pointermove',e=>{const r=b.getBoundingClientRect();b.style.s
   const ga=document.createElement('div');ga.className='giveaway';ga.setAttribute('role','status');
   ga.innerHTML='<span class="ga-ico" aria-hidden="true">🎁</span><span class="ga-text">Sign up to <b>win our giveaway</b></span><a class="ga-btn" href="#community">Sign up</a><button type="button" class="ga-x" aria-label="Dismiss giveaway alert">×</button>';
   head.appendChild(ga);
-  const fit=()=>{if(tr)ga.style.setProperty('--ga-right',(head.getBoundingClientRect().right-tr.getBoundingClientRect().left+6)+'px')};
+  const fit=()=>{if(tr)ga.style.setProperty('--ga-right',((head.getBoundingClientRect().right-tr.getBoundingClientRect().left)/(window.pageZoom||1)+6)+'px')};
   fit();addEventListener('resize',fit);
   let hover=false,t1,t2,gone=false;
   ga.addEventListener('pointerenter',()=>hover=true);ga.addEventListener('pointerleave',()=>hover=false);

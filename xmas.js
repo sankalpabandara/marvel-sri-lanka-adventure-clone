@@ -2,7 +2,7 @@
 /* injected by the head loader as a dynamic script, so it can run before the body is parsed: wait for the DOM */
 function init(){
   var root=document.documentElement;root.classList.add('xmas');
-  var V='?v=8'; /* keep in step with the preload links in index.html and the mask URLs in xmas.css */
+  var V='?v=9'; /* keep in step with the preload links in index.html and the mask URLs in xmas.css */
   var rm=matchMedia('(prefers-reduced-motion: reduce)'),reduce=rm.matches;
   var hero=document.querySelector('.hero');
 
@@ -52,7 +52,7 @@ function init(){
     function aim(){raf=0;if(!ev)return;var r=box.getBoundingClientRect();if(!r.width)return;
       var x=(ev.clientX-r.left)/r.width,y=(ev.clientY-r.top)/r.height;
       // the glow element is 52% x 104% of the logo, centred on the pointer
-      var t='translate('+((x-.26)*r.width).toFixed(1)+'px,'+((y-.52)*r.height).toFixed(1)+'px)';
+      var t='translate('+((x-.26)/.52*100).toFixed(2)+'%,'+((y-.52)/1.04*100).toFixed(2)+'%)';
       for(var i=0;i<glows.length;i++)glows[i].style.transform=t;
       var now=inCap(x,y);if(now&&!was)pop();was=now;
     }
@@ -66,19 +66,23 @@ function init(){
   var fb=document.querySelector('.footer-base>span');
   if(fb&&!fb.querySelector('.xmas-greet')){var gr=document.createElement('span');gr.className='xmas-greet';gr.textContent='❄ Season’s greetings from all of us at The Marvel. See you on the next adventure.';fb.appendChild(gr);}
 
-  /* ---- light snowfall, hero only: drawn behind the logo, Book Now and the adventure cards ---- */
-  if(reduce||!hero||hero.querySelector('.xmas-snow'))return;
+  /* ---- light snowfall over the whole page: fixed full-viewport canvas, under the sticky header (z 1100),
+     never blocks clicks; pauses in hidden tabs; off with reduced motion ---- */
+  if(reduce||document.querySelector('.xmas-snow'))return;
   var c=document.createElement('canvas');c.className='xmas-snow';c.setAttribute('aria-hidden','true');
-  hero.insertBefore(c,hero.firstChild);
+  document.body.appendChild(c);
   var x=c.getContext('2d');if(!x)return;
-  var W=0,H=0,fl=[],seen=true,run=false;
-  function size(){var dpr=Math.min(devicePixelRatio||1,2);W=hero.clientWidth;H=hero.clientHeight;c.width=Math.round(W*dpr);c.height=Math.round(H*dpr);x.setTransform(dpr,0,0,dpr,0,0);
-    var n=W<700?22:38;while(fl.length<n)fl.push({x:Math.random()*W,y:Math.random()*H,r:Math.random()*2.2+.8,s:Math.random()*.7+.35,p:Math.random()*6.28,a:Math.random()*.45+.35});fl.length=n;}
-  size();
-  if('ResizeObserver' in window)new ResizeObserver(function(){size();}).observe(hero);else addEventListener('resize',size);
+  var W=0,H=0,fl=[],run=false;
+  function size(){
+    // the canvas is sized in layout px (page zoom applies on top), so match the backing store to screen pixels
+    var z=window.pageZoom||1,dpr=Math.min((devicePixelRatio||1)*z,3);W=c.clientWidth||innerWidth;H=c.clientHeight||innerHeight;
+    c.width=Math.round(W*dpr);c.height=Math.round(H*dpr);x.setTransform(dpr,0,0,dpr,0,0);
+    var n=W<700?22:38;while(fl.length<n)fl.push({x:Math.random()*W,y:Math.random()*H,r:Math.random()*2.2+.8,s:Math.random()*.7+.35,p:Math.random()*6.28,a:Math.random()*.45+.35});fl.length=n;
+  }
+  size();addEventListener('resize',size);
   var last=0;
   function loop(t){
-    if(!seen||document.hidden||reduce){run=false;x.clearRect(0,0,W,H);return;}
+    if(document.hidden||reduce){run=false;x.clearRect(0,0,W,H);return;}
     requestAnimationFrame(loop);
     if(t-last<33)return;last=t; // ~30fps is plenty for slow flakes
     x.clearRect(0,0,W,H);x.fillStyle='#fff';
@@ -86,8 +90,7 @@ function init(){
       if(f.y>H+5){f.y=-5;f.x=Math.random()*W;}
       x.globalAlpha=f.a;x.beginPath();x.arc(f.x,f.y,f.r,0,6.283);x.fill();}
   }
-  function start(){if(!run&&seen&&!document.hidden&&!reduce){run=true;requestAnimationFrame(loop);}}
-  if('IntersectionObserver' in window)new IntersectionObserver(function(e){seen=e[0].isIntersecting;start();}).observe(hero);
+  function start(){if(!run&&!document.hidden&&!reduce){run=true;requestAnimationFrame(loop);}}
   document.addEventListener('visibilitychange',start);
   rm.addEventListener&&rm.addEventListener('change',function(e){if(!e.matches)start();});
   start();

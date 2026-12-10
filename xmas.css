@@ -1,7 +1,7 @@
 /* Christmas / winter season (December only, or ?xmas=1; loaded by the head loader in index.html) */
 
-/* snow lives inside the hero, above the film but beneath the logo, Book Now and the adventure cards */
-.xmas-snow{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
+/* snow over the whole page: fixed, under the sticky header (z-index 1100), never blocks clicks */
+.xmas-snow{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:40}
 /* soft winter light over the film only (never over the logo, buttons or cards) */
 html.xmas .hero .film::before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:radial-gradient(120% 60% at 50% 100%,#cfe9ff2e,transparent 60%),linear-gradient(#0a1c3a33,transparent 40%)}
 
@@ -16,9 +16,9 @@ html.xmas .wm-x img{position:absolute;inset:0;width:100%;height:100%;display:blo
 .wm-x .wm-cap{z-index:2;transform-origin:79% 46%;will-change:transform;backface-visibility:hidden;filter:drop-shadow(0 6px 8px #0007)}
 .wm-x .wm-front{z-index:3}
 .wm-shine{position:absolute;inset:0;z-index:1;pointer-events:none;overflow:hidden;
-  -webkit-mask:url(assets/wordmark-xmas-base.webp?v=8) 0 0/100% 100% no-repeat;mask:url(assets/wordmark-xmas-base.webp?v=8) 0 0/100% 100% no-repeat;
+  -webkit-mask:url(assets/wordmark-xmas-base.webp?v=9) 0 0/100% 100% no-repeat;mask:url(assets/wordmark-xmas-base.webp?v=9) 0 0/100% 100% no-repeat;
   mix-blend-mode:screen;opacity:0;transition:opacity .35s}
-.wm-shine.wm-shine-front{z-index:4;-webkit-mask-image:url(assets/wordmark-xmas-front.webp?v=8);mask-image:url(assets/wordmark-xmas-front.webp?v=8)}
+.wm-shine.wm-shine-front{z-index:4;-webkit-mask-image:url(assets/wordmark-xmas-front.webp?v=9);mask-image:url(assets/wordmark-xmas-front.webp?v=9)}
 /* the glow is moved with transform only (no repaint per frame) */
 .wm-shine>i{position:absolute;left:0;top:0;width:52%;height:104%;will-change:transform;
   background:radial-gradient(closest-side,#c9fbff 0%,#22d6f0 38%,#22c8e600 100%);transform:translate(-100%,0)}
