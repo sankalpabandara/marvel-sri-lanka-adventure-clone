@@ -5,21 +5,15 @@
   /* ---- Christmas logo: shine + detachable cap ---- */
   var wm=document.querySelector('.hero .wordmark');
   if(wm){
-    var SRC='assets/wordmark-xmas.webp',CW=1620,CH=810,OX=45,OY=30;
+    var CW=1620,CH=810,OX=45,OY=30;
     // cap outline measured on the 1672x941 source (2x zoom grid, origin 1072,0)
     var P=[[190,596],[140,560],[148,495],[195,420],[255,385],[300,365],[395,280],[515,160],[620,95],[725,68],[810,100],[895,195],[975,295],[1055,395],[1105,515],[1115,640],[1165,700],[1190,780],[1175,870],[1120,930],[1040,955],[955,950],[885,890],[862,845],[845,885],[790,895],[690,880],[600,835],[525,755],[430,665],[385,632]]
       .map(function(p){return[(1072+p[0]/2-OX)/CW,(p[1]/2-OY)/CH];});
-    var poly=P.map(function(p,i){return(i?'L':'M')+p[0].toFixed(4)+' '+p[1].toFixed(4);}).join(' ')+'Z';
-    var NS='http://www.w3.org/2000/svg';
     wm.setAttribute('aria-label','The Marvel Sri Lanka — Adventures & Expeditions');
     var box=document.createElement('div');box.className='wm-x';
-    box.innerHTML='<svg class="wm-defs" aria-hidden="true" width="0" height="0"><defs>'+
-      '<clipPath id="xmBase" clipPathUnits="objectBoundingBox"><path clip-rule="evenodd" d="M0 0H1V1H0Z '+poly+'"/></clipPath>'+
-      '<clipPath id="xmCap" clipPathUnits="objectBoundingBox"><path d="'+poly+'"/></clipPath></defs></svg>'+
-      '<div class="wm-fill"></div>'+
-      '<img class="wm-base" src="'+SRC+'" alt="" aria-hidden="true">'+
+    box.innerHTML='<img class="wm-base" src="assets/wordmark-xmas-base.webp" alt="" aria-hidden="true" decoding="async">'+
       '<div class="wm-shine" aria-hidden="true"></div>'+
-      '<img class="wm-cap" src="'+SRC+'" alt="" aria-hidden="true">';
+      '<img class="wm-cap" src="assets/wordmark-xmas-cap.webp" alt="" aria-hidden="true" decoding="async">';
     wm.appendChild(box);
     var cap=box.querySelector('.wm-cap');
     var fine=matchMedia('(hover:hover) and (pointer:fine)').matches;
@@ -32,13 +26,12 @@
       var w=box.offsetWidth;
       var k=function(x,y,r,s){return{transform:'translate('+(x*w).toFixed(1)+'px,'+(y*w).toFixed(1)+'px) rotate('+r+'deg) scale('+(s||1)+')'};};
       var a=cap.animate([
-        Object.assign(k(0,0,0),{offset:0,easing:'cubic-bezier(.2,.9,.3,1.4)'}),
-        Object.assign(k(.012,-.045,9,1.03),{offset:.22,easing:'ease-in-out'}),
-        Object.assign(k(.02,-.06,13,1.04),{offset:.5,easing:'ease-in-out'}),
-        Object.assign(k(.01,-.035,5,1.02),{offset:.76,easing:'ease-in'}),
-        Object.assign(k(0,-.004,-1.5,1),{offset:.92,easing:'ease-out'}),
+        Object.assign(k(0,0,0),{offset:0,easing:'cubic-bezier(.2,.8,.3,1)'}),
+        Object.assign(k(.018,-.06,11,1.03),{offset:.32,easing:'ease-in-out'}),
+        Object.assign(k(.02,-.064,12,1.03),{offset:.5,easing:'cubic-bezier(.55,0,.85,.35)'}),
+        Object.assign(k(0,.004,-1.5,.99),{offset:.9,easing:'ease-out'}),
         Object.assign(k(0,0,0),{offset:1})
-      ],{duration:1500,fill:'none'});
+      ],{duration:1000});
       a.onfinish=a.oncancel=function(){busy=false;};
     }
     function pos(e){var r=box.getBoundingClientRect();return[(e.clientX-r.left)/r.width,(e.clientY-r.top)/r.height];}
@@ -51,6 +44,10 @@
     box.addEventListener('pointerleave',function(){box.classList.remove('lit');was=false;});
     box.addEventListener('pointerdown',function(e){var p=pos(e);if(inCap(p[0],p[1]))pop();});
   }
+
+  /* season's greeting in the footer */
+  var fb=document.querySelector('.footer-base>span');
+  if(fb&&!fb.querySelector('.xmas-greet')){var gr=document.createElement('span');gr.className='xmas-greet';gr.textContent='❄ Season\u2019s greetings from all of us at The Marvel. See you on the next adventure.';fb.appendChild(gr);}
 
   /* ---- snowfall ---- */
   if(reduce)return;

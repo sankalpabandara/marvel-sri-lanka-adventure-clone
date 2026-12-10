@@ -47,7 +47,7 @@
 // hero wordmark: per-figure fill that eases in/out with pointer distance
 (()=>{
   const wm=document.querySelector('.wordmark');
-  if(!wm||!matchMedia('(hover:hover) and (pointer:fine)').matches)return;
+  if(!wm||document.documentElement.classList.contains('xmas')||!matchMedia('(hover:hover) and (pointer:fine)').matches)return;
   const W=1556,H=577,R=170;
   // figure bounds in artwork pixels: [x0,y0,x1,y1]
   const figs=[[125,40,365,350],[415,50,620,345],[676,0,1150,355],[1050,130,1460,376]].map(([x0,y0,x1,y1])=>{
@@ -200,7 +200,7 @@ b.addEventListener('pointermove',e=>{const r=b.getBoundingClientRect();b.style.s
     addEventListener('scroll',()=>{if(raf)return;raf=requestAnimationFrame(()=>{raf=0;const y=Math.min(scrollY,700);film.style.setProperty('--py',(y*.22).toFixed(1)+'px')})},{passive:true});
   }
   const touch=matchMedia('(hover:none)').matches;
-  const wm=hero.querySelector('.wordmark');if(!wm||!touch||reduce)return;
+  const wm=hero.querySelector('.wordmark');if(!wm||!touch||reduce||document.documentElement.classList.contains('xmas'))return;
   const W=1556,H=577;
   const figs=[[125,40,365,350],[415,50,620,345],[676,0,1150,355],[1050,130,1460,376]].map(([x0,y0,x1,y1])=>{
     const im=document.createElement('img');im.className='wordmark-fig tch';im.src='assets/wordmark-fill.png?v=13';im.alt='';im.setAttribute('aria-hidden','true');

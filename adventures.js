@@ -39,7 +39,7 @@ function makeCard(card,featured){
   const link=document.createElement('a');
   link.href=site+card.slug;
   link.className=featured?'panel':'tile';
-  link.setAttribute('aria-label',card.name+' – '+card.place);
+  // accessible name comes from the visible card text
   link.style.setProperty('--pos',card.pos);
   link.innerHTML='<span class="shot"><img alt="" draggable="false" src="assets/'+card.img+'.webp?v=7"></span><div class="card-info"><span class="activity-icon">'+icon(card.icon)+'</span><strong>'+card.name+'</strong><small>'+card.place+'</small><b class="visit">View adventure ↗</b></div>';
   if(!featured)link.querySelector('.visit').textContent='Booking details';
