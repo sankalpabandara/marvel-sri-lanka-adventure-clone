@@ -158,9 +158,11 @@ async function advance(){
   moving=false;
 }
 function syncFilm(){
-  if(!heroVisible||motion.matches||document.hidden)film.pause();
+  if(!heroVisible||document.hidden)film.pause();
   else film.play().catch(()=>{ /* Browsers that restrict autoplay keep the poster. */ });
 }
+film.muted=true;film.defaultMuted=true;film.addEventListener('canplay',syncFilm);film.addEventListener('pause',()=>{if(heroVisible&&!document.hidden)setTimeout(syncFilm,200)});
+['pointerdown','touchstart','keydown','scroll'].forEach(ev=>addEventListener(ev,()=>{if(film.paused)syncFilm()},{passive:true,once:false}));
 document.querySelector('#next').onclick=advance;
 motion.addEventListener('change',syncFilm);
 document.addEventListener('pointerdown',e=>{
@@ -186,7 +188,7 @@ function playIslandFilm(){
 filmPlay.addEventListener('click',playIslandFilm);
 player.addEventListener('play',()=>{filmPlay.hidden=true;});
 player.addEventListener('ended',()=>{filmPlay.hidden=false;});
-document.querySelector('.hero-actions .watch-link').addEventListener('click',event=>{
+document.querySelector('.hero-actions .watch-link')?.addEventListener('click',event=>{
   if(event.ctrlKey||event.metaKey||event.shiftKey||event.altKey)return;
   event.preventDefault();
   if(location.hash!=='#adventure-film')history.pushState(null,'','#adventure-film');
