@@ -697,3 +697,9 @@ html[data-theme=light] .upg .steps li:nth-child(2) p,html[data-theme=light] .upg
 .steps li::before{transform-origin:left center}
 .steps li:hover::before{transform:translateY(-3px) scale(1.08)!important}
 .steps li,.why li{background:#101a28f2!important}
+/* hover polish: no boxy glow behind the number / icon tile */
+.steps li::before{width:fit-content;box-shadow:none!important;background:none!important}
+.steps li:hover::before{box-shadow:none!important;text-shadow:0 0 18px #22c8e699;transform:translateY(-2px) scale(1.06)!important}
+.why li>span{box-shadow:none!important}
+.why li:hover>span{box-shadow:none!important;background:#12b3d333;transform:translateY(-3px) scale(1.08)!important}
+.why li:hover>span svg{filter:drop-shadow(0 0 6px #22c8e6aa)}
