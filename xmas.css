@@ -20,3 +20,6 @@ html.xmas .wm-x img{position:absolute;inset:0;width:100%;height:100%;display:blo
 @keyframes wmSweep{from{--sx:4%;--sy:55%}to{--sx:96%;--sy:45%}}
 .wm-defs{position:absolute;width:0;height:0;overflow:hidden}
 @media(prefers-reduced-motion:reduce){.wm-x.auto .wm-shine{animation:none}}
+/* reserve the final logo height immediately (no layout shift when xmas.js adds the logo) */
+html.xmas .hero .wordmark{aspect-ratio:1620/810}
+html.xmas .hero .wordmark>.wordmark-base{display:block!important;position:absolute;inset:0;opacity:0;pointer-events:none}

@@ -703,3 +703,16 @@ html[data-theme=light] .upg .steps li:nth-child(2) p,html[data-theme=light] .upg
 .why li>span{box-shadow:none!important}
 .why li:hover>span{box-shadow:none!important;background:#12b3d333;transform:translateY(-3px) scale(1.08)!important}
 .why li:hover>span svg{filter:drop-shadow(0 0 6px #22c8e6aa)}
+
+/* ===== SPEED PASS: keep the look, drop what forces constant repaints ===== */
+/* 1. blur-behind is invisible under the near-opaque card fills; keep it only on header + mobile dock */
+body *:not(.ref-header):not(.ref-header *):not(.mobile-dock):not(.mobile-dock *):not(.dock-sheet):not(.to-top){-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+/* 2. endless animations that repaint (background-clip text, box-shadow, gradients, filters) */
+.stats strong,.stats.go strong{animation:none!important}
+.hero-actions .cta{animation:btnIn .7s cubic-bezier(.2,.8,.2,1) both!important}
+.footer-cols .cta,.giveaway::before,.giveaway .ga-btn,.giveaway .ga-ico,.ref-footer::before,.ref-footer::after,.ref-header::after,.mobile-dock::before,img.img-load{animation:none!important}
+.ref-header .brand img{animation:logoIn .9s cubic-bezier(.2,.8,.2,1) .1s both!important}
+.signin,.nav-tools .signin,.ref-header .signin{animation:none!important}
+/* 3. skip layout/paint of sections until they are near the viewport */
+.upg,.ref-trip,#gear,.cinema,.ref-footer,.ref-section:not(.finder-map){content-visibility:auto;contain-intrinsic-size:auto 640px}
+.ref-footer{contain-intrinsic-size:auto 520px}
