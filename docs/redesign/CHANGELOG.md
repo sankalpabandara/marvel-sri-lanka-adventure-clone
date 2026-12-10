@@ -24,3 +24,9 @@ Card tilt and cursor glow, cart proximity fill, sign-in glow, hero button pulse 
 
 ## Kept
 Hero carousel transitions, review carousel with pause, map location tour with pause, desktop wordmark figure light, all Christmas features (cap, 500 ms drop, shine, snow, greeting), desktop page scaling.
+
+## Size pass (owner feedback: sections read too large)
+- Section spacing, headings, body text, cards, map, film, shop, reviews, partners and footer brought down about one step; the page is about 18% shorter at 1440.
+- Content column 1280px; header, trust line and film now line up with it.
+- Desktop page scale now starts at 1600 x 800 instead of 1440 x 720, so a 1920 screen is scaled 1.2x instead of 1.33x.
+- Re-verified: 44/44 functional checks in both modes, 0 overflow at 9 widths, axe clean, cap drop 500 ms at 1920 and 2560.

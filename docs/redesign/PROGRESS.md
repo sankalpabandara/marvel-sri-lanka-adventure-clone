@@ -30,7 +30,7 @@ Branch: `redesign/expedition`, based on `main` at `3ec27ee`. Not deployed. Nothi
 
 ## Decisions
 
-- Kept the static architecture and the desktop page-scale script (large screens get the 1440 composition scaled; new CSS uses `--vw`/`--vh`).
+- Kept the static architecture and the desktop page-scale script (screens wider than 1600 get the 1600 composition scaled, changed from 1440 in the size pass; new CSS uses `--vw`/`--vh`).
 - Filters: Direction A (editorial index with a sliding bar) chosen. B (route line) added a decorative line that fights the photo rail; C (rail inside the hero) would crowd the hero carousel that already exists.
 - Partners and training bodies merged into one section with two clearly separate groups; auto-scrolling belts removed (they hid logos and moved without purpose).
 - Giveaway pop-up removed from the hero; the giveaway is mentioned once in the community block. Needs owner confirmation (see report).
@@ -45,4 +45,4 @@ Branch: `redesign/expedition`, based on `main` at `3ec27ee`. Not deployed. Nothi
 
 ## Next task
 
-Owner review of the PR and the preview. Merge and deploy only on the owner's OK.
+Size pass done (see CHANGELOG). Owner review of the PR; merge and deploy only on the owner's OK.
