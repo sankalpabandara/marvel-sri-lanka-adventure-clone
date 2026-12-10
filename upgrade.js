@@ -270,3 +270,15 @@ b.addEventListener('pointermove',e=>{const r=b.getBoundingClientRect();b.style.s
   const idle=()=>('requestIdleCallback' in window)?requestIdleCallback(start,{timeout:4000}):setTimeout(start,2500);
   if(document.readyState==='complete')idle();else addEventListener('load',()=>setTimeout(idle,800),{once:true});
 })();
+// light / dark theme toggle (dark default, choice remembered)
+(()=>{
+  const root=document.documentElement,btn=document.querySelector('.theme-toggle');if(!btn)return;
+  const meta=document.querySelector('meta[name="theme-color"]');
+  const apply=t=>{if(t==='light')root.setAttribute('data-theme','light');else root.removeAttribute('data-theme');
+    btn.setAttribute('aria-pressed',t==='light');btn.setAttribute('aria-label',t==='light'?'Switch to dark theme':'Switch to light theme');
+    if(meta)meta.setAttribute('content',t==='light'?'#f3f6fa':'#080c16')};
+  apply(root.getAttribute('data-theme')==='light'?'light':'dark');
+  btn.addEventListener('click',()=>{const next=root.getAttribute('data-theme')==='light'?'dark':'light';
+    root.classList.add('theme-anim');apply(next);try{localStorage.setItem('theme',next)}catch(e){}
+    setTimeout(()=>root.classList.remove('theme-anim'),500)});
+})();
