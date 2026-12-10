@@ -282,3 +282,16 @@ b.addEventListener('pointermove',e=>{const r=b.getBoundingClientRect();b.style.s
     root.classList.add('theme-anim');apply(next);try{localStorage.setItem('theme',next)}catch(e){}
     setTimeout(()=>root.classList.remove('theme-anim'),500)});
 })();
+// Netflix-style side arrows for the adventure rail
+(()=>{
+  const grid=document.getElementById('grid'),prev=document.getElementById('adventure-prev'),next=document.getElementById('adventure-next');
+  if(!grid||!prev||!next)return;
+  const wrap=document.createElement('div');wrap.className='rail-wrap';grid.parentNode.insertBefore(wrap,grid);wrap.append(grid,prev,next);
+  const chev=d=>'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="'+d+'"/></svg>';
+  prev.className='rail-arrow prev';next.className='rail-arrow next';prev.innerHTML=chev('M15 4l-8 8 8 8');next.innerHTML=chev('M9 4l8 8-8 8');
+  const page=dir=>()=>grid.scrollBy({left:dir*Math.max(grid.clientWidth*.85,200),behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});
+  prev.onclick=page(-1);next.onclick=page(1);
+  const sync=()=>{const max=grid.scrollWidth-grid.clientWidth-2;const p=grid.scrollLeft>2,n=grid.scrollLeft<max;
+    prev.disabled=!p;next.disabled=!n;wrap.classList.toggle('can-prev',p);wrap.classList.toggle('can-next',n)};
+  grid.addEventListener('scroll',sync,{passive:true});new ResizeObserver(sync).observe(grid);new MutationObserver(()=>requestAnimationFrame(sync)).observe(grid,{childList:true});sync();
+})();

@@ -488,3 +488,27 @@ html[data-theme=light] .cinema-link{color:var(--lt-cyan)}
 html[data-theme=light] .cinema .ref-eyebrow,html[data-theme=light] .cinema .eyebrow{color:var(--lt-amber)}
 html[data-theme=light] .hero .watch-link{color:#fff}
 html[data-theme=light] .finder-map .map-count,html[data-theme=light] #map-filters button{color:#e2eaf2}
+
+/* Netflix-style side arrows for the adventure rail */
+.rail-wrap{position:relative}
+.rail-wrap #grid{scrollbar-width:none;-ms-overflow-style:none;padding-bottom:2px;scroll-behavior:smooth}
+.rail-wrap #grid::-webkit-scrollbar{display:none}
+.rail-wrap::before,.rail-wrap::after{content:"";position:absolute;top:0;bottom:0;width:56px;z-index:2;pointer-events:none;opacity:0;transition:opacity .3s}
+.rail-wrap::before{left:0;background:linear-gradient(90deg,#0a111c,transparent)}
+.rail-wrap::after{right:0;background:linear-gradient(270deg,#0a111c,transparent)}
+.rail-wrap.can-prev::before,.rail-wrap.can-next::after{opacity:.85}
+.rail-wrap .rail-arrow{position:absolute;top:50%;z-index:3;translate:0 -50%;width:42px;height:96px;display:grid;place-items:center;border:0;padding:0;cursor:pointer;color:#fff;
+  background:#0b121cd9;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);box-shadow:0 6px 22px #000a;opacity:0;pointer-events:none;transition:opacity .25s,background .25s,scale .2s}
+.rail-wrap .rail-arrow.prev{left:0;border-radius:0 14px 14px 0}
+.rail-wrap .rail-arrow.next{right:0;border-radius:14px 0 0 14px}
+.rail-wrap .rail-arrow svg{width:22px;height:22px;transition:transform .25s}
+.rail-wrap:hover .rail-arrow:not(:disabled),.rail-wrap:focus-within .rail-arrow:not(:disabled){opacity:1;pointer-events:auto}
+.rail-wrap .rail-arrow:hover{background:#12b3d3e6;color:#06121c}
+.rail-wrap .rail-arrow.prev:hover svg{transform:translateX(-3px)}
+.rail-wrap .rail-arrow.next:hover svg{transform:translateX(3px)}
+.rail-wrap .rail-arrow:active{scale:.94}
+.rail-wrap .rail-arrow:disabled{opacity:0;pointer-events:none}
+#adventure-controls{display:none!important}
+@media(hover:none){.rail-wrap .rail-arrow{width:32px;height:72px}.rail-wrap .rail-arrow:not(:disabled){opacity:.9;pointer-events:auto}}
+html[data-theme=light] .rail-wrap::before{background:linear-gradient(90deg,#f3f6fa,transparent)}
+html[data-theme=light] .rail-wrap::after{background:linear-gradient(270deg,#f3f6fa,transparent)}
