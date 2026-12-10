@@ -716,3 +716,6 @@ body *:not(.ref-header):not(.ref-header *):not(.mobile-dock):not(.mobile-dock *)
 /* 3. skip layout/paint of sections until they are near the viewport */
 .upg,.ref-trip,#gear,.cinema,.ref-footer,.ref-section:not(.finder-map){content-visibility:auto;contain-intrinsic-size:auto 640px}
 .ref-footer{contain-intrinsic-size:auto 520px}
+/* the cursor-glow layer is also a <span>: keep it from inheriting the icon-tile styles (ghost square) */
+.why li>span.fx-glow,.why li:hover>span.fx-glow,.why li.mc-in>span.fx-glow{display:block!important;width:auto!important;height:auto!important;margin:0!important;border-radius:inherit!important;transform:none!important;box-shadow:none!important;animation:none!important;
+  background:radial-gradient(260px circle at var(--mx,50%) var(--my,50%),#22c8e629,transparent 65%)!important}
